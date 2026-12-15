@@ -1,91 +1,248 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, CalendarCheck, Megaphone, Users, BookOpen } from "lucide-react";
-import Link from "@/compat/link";
-import Image from "@/compat/image";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarCheck,
+  Check,
+  Megaphone,
+  Users,
+} from "lucide-react";
+
 const planningServices = [
-    {
-        icon: CalendarCheck,
-        title: "End-to-End Event Management",
-        description: "From initial concept to post-conference follow-up, we handle all logistics, including venue selection, scheduling, and on-site coordination to ensure a seamless experience."
-    },
-    {
-        icon: Megaphone,
-        title: "Strategic Marketing & Promotion",
-        description: "We design and execute targeted promotional campaigns across multiple channels to attract a diverse and engaged audience of speakers and attendees."
-    },
-    {
-        icon: Users,
-        title: "Speaker & Sponsor Coordination",
-        description: "Our team manages invitations, communications, and logistics for keynote speakers, presenters, and sponsors, fostering valuable partnerships for your event."
-    },
-    {
-        icon: BookOpen,
-        title: "Proceedings & Publication",
-        description: "We oversee the entire publication process for your conference proceedings, including peer review, formatting, and indexing in major academic databases."
-    }
+  {
+    icon: CalendarCheck,
+    title: "Event Management",
+    description:
+      "We help select a venue, build the programme and coordinate on-site logistics, from registration to the closing session.",
+  },
+  {
+    icon: Megaphone,
+    title: "Marketing & Promotion",
+    description:
+      "We prepare calls for papers, speaker announcements and registration reminders for the research communities you want to reach.",
+  },
+  {
+    icon: Users,
+    title: "Speakers & Sponsors",
+    description:
+      "We manage invitations, confirm speaker schedules and coordinate sponsor requirements with your organising committee.",
+  },
+  {
+    icon: BookOpen,
+    title: "Conference Proceedings",
+    description:
+      "We coordinate peer review and help authors prepare accepted papers for publication. Each database decides which proceedings it indexes.",
+  },
 ];
+
+const planningDetails = [
+  "Conference theme and intended audience",
+  "Preferred dates, location and event format",
+  "Expected attendance and publication plans",
+];
+
 export default function PlanConferencePage() {
-    return (<div className="bg-secondary/30">
-        <section className="inner-hero relative w-full flex items-center justify-center p-4">
-            <Image src="/photo-1540575467063-178a50c2df87.jpg" alt="Conference planning session" data-ai-hint="team meeting" fill className="object-cover"/>
-            <div className="absolute inset-0 bg-black/50 z-10"/>
-            <Card className="relative z-20 w-full max-w-3xl bg-background/80 backdrop-blur-sm text-center">
-                <CardContent className="p-8 md:p-12">
-                    <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight xl:text-6xl mt-2">
-                        Partner with Us on Your Next Conference
-                    </h1>
-                    <p className="mt-6 max-w-xl mx-auto text-lg text-foreground/80 md:text-xl">
-                        Collaborate with our experienced team to organize a successful and impactful scientific event. We provide end-to-end support to bring your vision to life.
-                    </p>
-                </CardContent>
-            </Card>
-        </section>
-        
-        <section className="w-full py-16 md:py-24 bg-background">
-          <div className="container mx-auto px-4 md:px-6">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                     <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl transform transition-transform duration-500 hover:scale-105">
-                         <Image src="/photo-1517048676732-d65bc937f952.jpg" alt="Collaboration" data-ai-hint="team collaboration" fill className="object-cover"/>
-                    </div>
-                    <div className="space-y-6">
-                         <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm font-semibold text-primary">A Partnership for Success</div>
-                        <h2 className="text-3xl font-bold tracking-tighter">Your Vision, Our Expertise</h2>
-                        <p className="text-muted-foreground text-justify">
-                            Planning a scientific conference requires meticulous attention to detail and a deep understanding of the academic landscape. By partnering with Cybrix, you gain access to a dedicated team of professionals who are committed to making your event a resounding success. We work closely with you to understand your goals, develop a comprehensive strategy, and execute every aspect of the conference with precision and care.
-                        </p>
-                        <Button asChild>
-                            <Link href="/contact-us">
-                                Inquire About Partnership <ArrowRight className="ml-2 h-5 w-5"/>
-                            </Link>
-                        </Button>
-                    </div>
+  return (
+    <div className="bg-white text-[#0E353B]">
+      {/* ================= HERO SECTION ================= */}
+
+      <section className="relative isolate flex min-h-[380px] items-center justify-center overflow-hidden bg-[#062B30] md:min-h-[420px]">
+        {/* Background Image */}
+
+        <img
+          src="/photo-1540575467063-178a50c2df87.jpg"
+          alt="Conference audience"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+
+        {/* Background Overlay */}
+
+        <div className="absolute inset-0 -z-10 bg-[#062B30]/70" />
+
+        {/* Hero Content */}
+
+        <div className="relative z-10 mx-auto w-full min-w-0 max-w-5xl px-5 py-12 text-center sm:py-16 md:py-20">
+          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+            Plan Your Next <span className="text-[#86E8CC]">Conference</span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/90 md:text-lg md:leading-8">
+            Partner with Cybrix to organise a scientific conference, from the
+            first call for papers to the publication of proceedings.
+          </p>
+
+          {/* CTA Buttons */}
+
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
+            <Link
+              to="/contact-us"
+              className="group inline-flex min-h-[44px] w-fit max-w-full text-center items-center justify-center gap-2 rounded-lg bg-[#86E8CC] px-4 py-3 text-sm font-semibold text-[#082F32] transition-all duration-300 motion-safe:hover:-translate-y-1 hover:bg-white sm:px-6"
+            >
+              Discuss Your Conference
+              <ArrowRight
+                size={18}
+                className="shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1"
+              />
+            </Link>
+
+            <a
+              href="#planning-services"
+              className="inline-flex min-h-[44px] w-fit max-w-full text-center items-center justify-center rounded-lg border border-white/70 px-4 py-3 text-sm font-semibold text-white transition-all duration-300 motion-safe:hover:-translate-y-1 hover:bg-white hover:text-[#0E353B] sm:px-6"
+            >
+              Explore Services
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Partnership */}
+      <section className="mx-auto grid max-w-7xl items-stretch gap-7 px-5 py-10 sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:py-20">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[360px]">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 h-2/3 w-2/3 rounded-bl-[3rem] bg-[#BDEBDD]"
+          />
+          <div className="absolute bottom-3 left-3 right-0 top-0 overflow-hidden rounded-xl rounded-bl-[2.5rem]">
+            <img
+              src="/plan-conference.png"
+              onError={(event) => {
+                const image = event.currentTarget;
+                if (image.getAttribute("src") === "/plan-conference.png") {
+                  image.src = "/photo-1517048676732-d65bc937f952.jpg";
+                }
+              }}
+              alt="Colleagues reviewing planning documents around a table"
+              loading="lazy"
+              className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105"
+            />
+          </div>
+        </div>
+
+        <div className="min-w-0 lg:py-4">
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#087568]">
+            <span aria-hidden="true" className="h-0.5 w-9 bg-[#087568]" />
+            Working with Cybrix
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            A plan for <span className="text-[#087568]">your conference</span>
+          </h2>
+          <p className="mt-5 leading-7 text-slate-600">
+            Your committee sets the academic direction. We help turn those goals
+            into a schedule for submissions, peer review, speaker invitations
+            and event logistics.
+          </p>
+          <h3 className="mt-6 text-lg font-bold">
+            What to share in your enquiry
+          </h3>
+          <ul className="mt-4 space-y-3">
+            {planningDetails.map((detail) => (
+              <li
+                key={detail}
+                className="flex items-start gap-3 text-slate-700"
+              >
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#DDF6ED] text-[#07695C]">
+                  <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+                </span>
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/conference/past-conferences"
+            className="mt-7 inline-flex items-center gap-2 font-semibold text-[#07695C] underline-offset-4 hover:underline"
+          >
+            View past conferences <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Planning services */}
+      <section
+        id="planning-services"
+        className="scroll-mt-32 bg-[#EFF9F6] px-5 py-10 sm:px-8 lg:py-14"
+      >
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-8 text-balance text-3xl text-center font-bold tracking-tight sm:text-4xl">
+            Conference <span className="text-[#087568]">Planning Services</span>
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {planningServices.map(({ icon: Icon, title, description }) => (
+              <article
+                key={title}
+                className="group flex min-w-0 flex-col gap-4 rounded-2xl border border-[#D4E9E3] bg-white p-5 transition-colors hover:border-[#80CBBB] sm:flex-row sm:p-6 md:flex-col lg:flex-row xl:p-8"
+              >
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#E3F6F0] text-[#087568] transition-colors group-hover:bg-[#087568] group-hover:text-white">
+                  <Icon size={26} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-lg sm:text-xl font-bold">{title}</h3>
+                  <p className="mt-2 leading-7 text-slate-600">{description}</p>
                 </div>
+              </article>
+            ))}
+          </div>
+
+          {/* ================= CTA SECTION ================= */}
+
+          <div className="relative mt-8 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0E353B] via-[#10504F] to-[#087568] px-4 py-7 sm:px-8 lg:px-10 lg:py-9">
+            {/* Decorative Circles */}
+
+            <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-white/10" />
+
+            <div className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full border border-white/10" />
+
+            <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-white/5" />
+
+            {/* CTA Content */}
+
+            <div className="relative z-10 flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">
+              {/* Left Content */}
+
+              <div className="flex min-w-0 flex-col items-center gap-4 lg:flex-row lg:gap-5">
+                {/* Icon */}
+
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/[0.15] bg-white/10">
+                  <CalendarCheck
+                    className="h-8 w-8 text-[#86E8CC]"
+                    strokeWidth={1.7}
+                  />
+                </div>
+
+                {/* Text */}
+
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#86E8CC]">
+                    Let's Plan Together
+                  </p>
+
+                  <h2 className="text-2xl font-bold leading-tight text-white md:text-3xl">
+                    Ready to Plan Your{" "}
+                    <span className="text-[#86E8CC]">Conference?</span>
+                  </h2>
+
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-white/[0.85] md:text-base md:leading-7">
+                    Whether you have a complete proposal or just an idea, our
+                    team can help you plan your next academic conference.
+                  </p>
+                </div>
+              </div>
+
+              {/* CTA Button */}
+
+              <Link
+                to="/contact-us"
+                className="group inline-flex min-h-[44px] w-fit max-w-full text-center shrink-0 items-center justify-center gap-2 rounded-lg bg-[#86E8CC] px-4 py-3 text-sm font-semibold text-[#0E353B] shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 hover:bg-white hover:shadow-xl sm:px-6"
+              >
+                Discuss Your Conference
+                <ArrowRight
+                  size={18}
+                  className="shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1"
+                />
+              </Link>
             </div>
-        </section>
-        
-        <section className="w-full py-16 md:py-24">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tighter">Our Conference Planning Services</h2>
-                    <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-                        We offer a full suite of services to manage every detail of your conference.
-                    </p>
-                </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {planningServices.map((service) => (<Card key={service.title} className="text-center flex flex-col transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-                            <CardHeader className="items-center">
-                                <div className="p-4 bg-primary/10 rounded-full w-fit mb-3">
-                                    <service.icon className="h-8 w-8 text-primary"/>
-                                </div>
-                                <CardTitle>{service.title}</CardTitle>
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                                <p className="text-muted-foreground">{service.description}</p>
-                            </CardContent>
-                        </Card>))}
-                </div>
-            </div>
-        </section>
-    </div>);
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

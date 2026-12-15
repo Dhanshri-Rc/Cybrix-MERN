@@ -1,119 +1,279 @@
-import { useState } from 'react';
-import { addInquiry } from '@/services/inquiryService';
 import Link from "@/compat/link";
 import { Logo } from "@/components/icons";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Mail, MapPin, Phone, Send, Linkedin, Youtube, Facebook, Instagram } from "lucide-react";
+
+import {
+  Mail,
+  MapPin,
+  Phone,
+  Linkedin,
+  Youtube,
+  Facebook,
+  Instagram,
+} from "lucide-react";
+
 const quickLinks = [
-    { href: "/about", label: "About Us" },
-    { href: "/contact-us", label: "Contact" },
-    { href: "/privacy-policy", label: "Privacy Policy" },
-    { href: "/conference/faq", label: "FAQ" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact-us", label: "Contact Us" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/conference/faq", label: "FAQ" },
+  { href: "/internship", label: "Internship" },
 ];
+
 const serviceLinks = [
-    { href: "/publications", label: "Publications" },
-    { href: "/conference", label: "Conferences" },
-    { href: "/ipr-services", label: "IPR Services" },
-    { href: "/internship", label: "Internships" },
+  { href: "/publications", label: "Publications" },
+  { href: "/conference", label: "Conferences" },
+  { href: "/ipr-services", label: "IPR Services" },
+  { href: "/research-support", label: "Research Support" },
+  { href: "/submit-journal", label: "Submit Article" },
 ];
+
 const socialLinks = [
-    { href: import.meta.env.VITE_LINKEDIN || "", icon: Linkedin, label: "LinkedIn" },
-    { href: import.meta.env.VITE_YOUTUBE || "", icon: Youtube, label: "YouTube" },
-    { href: import.meta.env.VITE_FACEBOOK || "", icon: Facebook, label: "Facebook" },
-    { href: import.meta.env.VITE_INSTAGRAM || "", icon: Instagram, label: "Instagram" },
+  {
+    href: import.meta.env.VITE_LINKEDIN || "",
+    icon: Linkedin,
+    label: "LinkedIn",
+  },
+  {
+    href: import.meta.env.VITE_FACEBOOK || "",
+    icon: Facebook,
+    label: "Facebook",
+  },
+  {
+    href: import.meta.env.VITE_INSTAGRAM || "",
+    icon: Instagram,
+    label: "Instagram",
+  },
+  {
+    href: import.meta.env.VITE_YOUTUBE || "",
+    icon: Youtube,
+    label: "YouTube",
+  },
 ];
-const Footer = () => {
-    const [notice, setNotice] = useState("");
-    async function subscribe(event) {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const email = String(new FormData(form).get("email"));
-        setNotice("Sending…");
-        try {
-            const result = await addInquiry({ name: "Newsletter subscriber", type: "Newsletter", subject: "Subscription request", email });
-            setNotice(result.success ? "Subscription request received." : result.message);
-            if (result.success)
-                form.reset();
-        }
-        catch {
-            setNotice("Unable to subscribe. Please try again later.");
-        }
-    }
-    return (<footer className="bg-primary text-primary-foreground">
-            <div className="container mx-auto px-4 pt-16 pb-8">
-                {/* Top section with Newsletter */}
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-12 border-b border-sidebar-border pb-12">
-                    <div>
-                        <h2 className="text-3xl font-headline font-bold">Stay Updated with Cybrix</h2>
-                        <p className="mt-2 text-primary-foreground/70">Subscribe to our newsletter for the latest news on conferences, publications, and more.</p>
-                    </div>
-                    <div><form onSubmit={subscribe} className="flex w-full max-w-md items-center space-x-2">
-                        <Input type="email" name="email" required aria-label="Newsletter email" placeholder="Enter your email address" className="h-12 bg-primary-foreground/10 border-sidebar-border text-primary-foreground placeholder:text-primary-foreground/60 focus:bg-primary-foreground/20"/>
-                        <Button type="submit" size="lg" className="h-12 bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-                            <Send className="mr-2 h-4 w-4"/> Subscribe
-                        </Button>
-                    </form><p role="status" className="mt-2 text-sm">{notice}</p></div>
-                </div>
 
-                {/* Main footer content */}
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
-                    <div className="col-span-2 lg:col-span-1 space-y-4">
-                        <Link href="/" className="flex items-center space-x-2">
-                            <Logo className="h-12 w-12"/>
-                            <span className="font-bold text-2xl font-headline">Cybrix</span>
-                        </Link>
-                        <p className="text-sm text-primary-foreground/70 pr-4">
-                            Empowering researchers and businesses with expert solutions for journal submissions, conference organization, and publication consultancy.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
-                        <ul className="space-y-2 text-sm text-primary-foreground/70">
-                            {quickLinks.map(link => (<li key={link.label}><Link href={link.href} className="hover:text-white transition-colors">{link.label}</Link></li>))}
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 className="text-lg font-semibold mb-4">Our Services</h3>
-                        <ul className="space-y-2 text-sm text-primary-foreground/70">
-                            {serviceLinks.map(link => (<li key={link.label}><Link href={link.href} className="hover:text-white transition-colors">{link.label}</Link></li>))}
-                        </ul>
-                    </div>
-
-                    <div className="col-span-2 space-y-4">
-                        <h3 className="text-lg font-semibold">Contact Info</h3>
-                        <div className="space-y-2 text-sm text-primary-foreground/70">
-                             <p className="flex items-start gap-2">
-                                <MapPin className="h-4 w-4 mt-1 flex-shrink-0"/>
-                                <span>202-Cybrix, Planet Apartment, Jaywant Nagar, Omkar Nagar, Nagpur, Maharashtra 440027</span>
-                            </p>
-                             <p className="flex items-start gap-2">
-                                <Phone className="h-4 w-4 mt-1 flex-shrink-0"/>
-                                <span>+91-7020095748</span>
-                            </p>
-                             <p className="flex items-start gap-2">
-                                <Mail className="h-4 w-4 mt-1 flex-shrink-0"/>
-                                <Link href={contactEmail ? "mailto:" + contactEmail : "/contact-us#contact-form"} className="hover:text-white">{contactEmail || "Contact form"}</Link>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Bottom bar */}
-                <div className="border-t border-sidebar-border mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between">
-                     <p className="text-sm text-primary-foreground/70 text-center sm:text-left">
-                        &copy; {new Date().getFullYear()} Cybrix. All rights reserved.
-                    </p>
-                    <div className="flex items-center space-x-4 mt-4 sm:mt-0">
-                        {socialLinks.filter(link => link.href).map(link => (<Link key={link.label} href={link.href} className="text-primary-foreground/70 hover:text-white transition-colors" aria-label={link.label}>
-                                <link.icon className="h-5 w-5"/>
-                            </Link>))}
-                    </div>
-                </div>
-            </div>
-        </footer>);
-};
-export default Footer;
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL;
+
+const address =
+  "202-Cybrix, Planet Apartment, Omkar Nagar, Nagpur, Maharashtra 440027, India";
+
+const Footer = () => {
+  return (
+    <footer
+      className="w-full text-white"
+      style={{ backgroundColor: "#10343A" }}
+    >
+      <div className="container mx-auto px-5 pt-10 md:px-8 md:pt-10">
+
+        {/* MAIN FOOTER - FOUR COLUMNS */}
+
+        <div className="grid grid-cols-1 items-start gap-8 pb-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
+
+          {/* COLUMN 1 - CONTACT INFORMATION */}
+
+          <div>
+            <Link
+              href="/"
+              className="mb-4 inline-flex items-center gap-2"
+            >
+              <Logo className="h-11 w-11" />
+
+              <span className="text-2xl font-bold text-white">
+                Cybrix
+              </span>
+            </Link>
+
+            <div className="space-y-2.5 text-[12.5px] text-white/75">
+
+              <div className="flex items-start gap-3">
+
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#2DD4BF]" />
+
+                <p className="max-w-sm leading-6">
+                  {address}
+                </p>
+
+              </div>
+
+              <div className="flex items-center gap-3">
+
+                <Phone className="h-4 w-4 shrink-0 text-[#2DD4BF]" />
+
+                <a
+                  href="tel:+917020095748"
+                  className="transition-colors duration-300 hover:text-[#2DD4BF]"
+                >
+                  +91 7020095748
+                </a>
+
+              </div>
+
+              <div className="flex items-center gap-3">
+
+                <Mail className="h-4 w-4 shrink-0 text-[#2DD4BF]" />
+
+                {contactEmail ? (
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="break-all transition-colors duration-300 hover:text-[#2DD4BF]"
+                  >
+                    {contactEmail}
+                  </a>
+                ) : (
+                  <Link
+                    href="/contact-us"
+                    className="hover:text-[#2DD4BF]"
+                  >
+                    Contact Us
+                  </Link>
+                )}
+
+              </div>
+
+            </div>
+          </div>
+
+
+          {/* COLUMN 2 - QUICK LINKS */}
+
+          <div>
+
+            <h3 className="text-lg font-semibold text-white">
+              Quick Links
+            </h3>
+
+            <div className="mb-2 mt-2 h-[2px] w-9 bg-[#2DD4BF]" />
+
+            <ul className="space-y-1">
+
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+
+                  <Link
+                    href={link.href}
+                    className="inline-block text-[13px] text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-[#2DD4BF]"
+                  >
+                    {link.label}
+                  </Link>
+
+                </li>
+              ))}
+
+            </ul>
+
+          </div>
+
+
+          {/* COLUMN 3 - EXPLORE */}
+
+          <div>
+
+            <h3 className="text-lg font-semibold text-white">
+              Explore
+            </h3>
+
+            <div className="mb-2 mt-2 h-[2px] w-9 bg-[#2DD4BF]" />
+
+            <ul className="space-y-1">
+
+              {serviceLinks.map((link) => (
+                <li key={link.label}>
+
+                  <Link
+                    href={link.href}
+                    className="inline-block text-[13px] text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-[#2DD4BF]"
+                  >
+                    {link.label}
+                  </Link>
+
+                </li>
+              ))}
+
+            </ul>
+
+          </div>
+
+
+          {/* COLUMN 4 - FOLLOW US */}
+
+          <div>
+
+            <h3 className="text-lg font-semibold text-white">
+              Follow Us
+            </h3>
+
+            <div className="mb-2 mt-2 h-[2px] w-9 bg-[#2DD4BF]" />
+
+            <div className="flex flex-wrap items-center gap-3">
+
+              {socialLinks
+                .filter((link) => link.href)
+                .map((link) => (
+
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    title={link.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-[#2DD4BF] hover:bg-[#0D9488] hover:shadow-lg"
+                  >
+
+                    <link.icon className="h-[18px] w-[18px]" />
+
+                  </a>
+
+                ))}
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* GOOGLE MAP SECTION */}
+
+        <div className="border-t border-white/15 py-8 text-center">
+
+          <h3 className="text-lg font-semibold text-white">
+            Our Location
+          </h3>
+
+          <div className="mx-auto mb-6 mt-2 h-[2px] w-10 bg-[#2DD4BF]" />
+
+          <div className="mx-auto h-[230px] w-full max-w-[850px] overflow-hidden rounded-lg border border-white/10 md:h-[280px]">
+
+            <iframe
+              title="Cybrix Office Location"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=16&output=embed`}
+              className="block h-full w-full"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+
+          </div>
+
+        </div>
+
+
+        {/* COPYRIGHT SECTION */}
+
+        <div className="border-t border-white/15 py-5 text-center">
+
+          <p className="text-xs tracking-wide text-white/70">
+
+            &copy; {new Date().getFullYear()} Cybrix.
+            All rights reserved.
+
+          </p>
+
+        </div>
+
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

@@ -155,15 +155,24 @@ export default function UserHeader() {
     </AccordionItem>);
     return (<header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm shadow-sm">
       {/* Top Bar */}
-      <div className="bg-primary text-primary-foreground">
-        <div className="container mx-auto flex h-10 items-center justify-end px-4">
-          <div className="flex items-center space-x-6 text-sm font-medium">
-            {topNavLinks.map((link) => (<Link key={link.href} href={link.href} className="transition-colors hover:text-white/80">
-                {link.label}
-              </Link>))}
-          </div>
-        </div>
-      </div>
+     {/* Top Bar */}
+<div className="!bg-[#027569] text-white">
+  <div className="container mx-auto flex h-10 items-center justify-end px-4">
+    <div className="flex items-center space-x-6 text-sm font-medium">
+
+      {topNavLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          className="transition-colors duration-300 hover:text-white/90"
+        >
+          {link.label}
+        </Link>
+      ))}
+
+    </div>
+  </div>
+</div>
       {/* Main Header */}
       <div className="container mx-auto flex h-16 xl:h-20 items-center px-4">
         <div className="flex items-center">
@@ -180,14 +189,20 @@ export default function UserHeader() {
             {mainNavLinks.map((link) => (<NavLink key={link.href} link={link}/>))}
           </nav>
 
-          <div className="hidden xl:flex items-center ml-6">
-            <Link href="/submit-journal">
-              <Button>
-                <BookOpen className="mr-2 h-4 w-4"/>
-                Submit Article
-              </Button>
-            </Link>
-          </div>
+         <div className="hidden xl:flex items-center ml-6">
+  <Button
+    asChild
+    className="bg-[#0F766E] text-white rounded-lg
+    hover:bg-[#115E59]
+    transition-all duration-300 ease-in-out
+    hover:-translate-y-0.5 hover:shadow-lg"
+  >
+    <Link href="/submit-journal">
+      <BookOpen className="mr-2 h-4 w-4" />
+      Submit Article
+    </Link>
+  </Button>
+</div>
         </div>
 
         <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>

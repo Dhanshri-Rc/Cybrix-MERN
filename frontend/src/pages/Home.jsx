@@ -240,29 +240,7 @@ function IndexedJournalsSection() {
 
               </CardContent>
 
-              {/* Card Footer */}
-
-              <CardFooter className="mt-auto px-5 pb-5 pt-3">
-
-                <Button
-                  variant="link"
-                  asChild
-                  className="group/btn h-auto p-0 font-semibold text-primary"
-                >
-
-                  <Link
-                    href="/publications"
-                    className="inline-flex items-center gap-2"
-                  >
-                    Learn More
-
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
-
-                  </Link>
-
-                </Button>
-
-              </CardFooter>
+            
 
             </Card>
 

@@ -1,0 +1,39 @@
+# Cybrix MERN
+
+The two npm workspaces share one lockfile. Run commands in the extracted Cybrix-MERN root folder, alongside setup.mjs. You do not need separate installs inside frontend and backend.
+
+## Windows quick start
+
+Use Node.js 22 or 24 with npm, plus MongoDB Community Server running as a Windows service or an Atlas database. MongoDB Compass is an optional database viewer.
+
+1. Extract the ZIP into a new folder. Open that folder in VS Code.
+2. In the terminal run
+
+       npm ci --no-audit --no-fund
+       npm run setup
+
+3. For a local MongoDB service the default URI is mongodb://127.0.0.1:27017/cybrix. For Atlas, change MONGO_URI in backend/.env before seeding. Use a dedicated database. Keep this file private.
+4. Start the database, then run
+
+       npm run seed
+       npm run dev
+
+5. Open http://127.0.0.1:5173 in your browser. The API health check is http://127.0.0.1:5000/api/health. Press Ctrl+C to stop the two servers.
+
+## Admin and configuration
+
+Open /login and choose the super admin role. Use ADMIN_EMAIL and ADMIN_PASSWORD from backend/.env. Setup generates random credentials once and leaves existing files unchanged. Seed creates an initial administrator only when the collection is empty. Editing the credentials in the file does not reset an existing database account.
+
+Optional SMTP settings are in backend/.env. For the email and social links in the original design, copy frontend/.env.example to frontend/.env.local and enter the public values. Restart after changing configuration. Never put private credentials in VITE_ variables.
+
+## Build and serve
+
+Stop the development servers first. Run npm run build followed by npm start from the root. Express serves the built React website and API together at http://127.0.0.1:5000. A compiled frontend is included. Rebuild after making any frontend changes.
+
+## Project structure
+
+- frontend/src/app contains all 47 page modules and the original globals.css. The shared components, Tailwind theme and image files remain in frontend.
+- frontend/src/main.tsx uses React Router. The compat directory contains React wrappers for links, images, navigation, lazy loading and asynchronous content.
+- backend/src/server.ts serves Express endpoints. The services use MongoDB via Mongoose. Passwords are hashed with bcrypt. JWT sessions expire after eight hours.
+- MongoDB starts with the uploaded project's available About, FAQ and privacy preview text on first CMS access. The ZIP contained no exported Firebase records or storage objects. Real journal, conference, submission, user and other hosted records must be imported separately if they exist. No demo submissions or test accounts are included.
+- The API accepts up to 15 MB of JSON per request, including encoded files. Configure SMTP and check delivery before launch. Review hosting, permissions, backups and data retention before collecting real manuscripts.

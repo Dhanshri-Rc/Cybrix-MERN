@@ -1,0 +1,10 @@
+import {rpc} from "@/lib/rpc";
+export type { SubAdmin } from "../../../backend/src/services/subAdminService";
+export const addSubAdmin: typeof import("../../../backend/src/services/subAdminService").addSubAdmin = (...args: any[]) => rpc("subAdminService.addSubAdmin",args) as any;
+export const getSubAdmins: typeof import("../../../backend/src/services/subAdminService").getSubAdmins = (...args: any[]) => rpc("subAdminService.getSubAdmins",args) as any;
+export const getSubAdminByEmail: typeof import("../../../backend/src/services/subAdminService").getSubAdminByEmail = (...args: any[]) => rpc("subAdminService.getSubAdminByEmail",args) as any;
+export const getSubAdminById: typeof import("../../../backend/src/services/subAdminService").getSubAdminById = (...args: any[]) => rpc("subAdminService.getSubAdminById",args) as any;
+export const verifySubAdminCredentials: typeof import("../../../backend/src/services/subAdminService").verifySubAdminCredentials = (...args: any[]) => rpc("subAdminService.verifySubAdminCredentials",args) as any;
+export const updateSubAdminStatus: typeof import("../../../backend/src/services/subAdminService").updateSubAdminStatus = (...args: any[]) => rpc("subAdminService.updateSubAdminStatus",args) as any;
+export const updateSubAdmin: typeof import("../../../backend/src/services/subAdminService").updateSubAdmin = (...args: any[]) => rpc("subAdminService.updateSubAdmin",args) as any;
+export const deleteSubAdmin: typeof import("../../../backend/src/services/subAdminService").deleteSubAdmin = (...args: any[]) => rpc("subAdminService.deleteSubAdmin",args) as any;

@@ -1,0 +1,24 @@
+{
+  "name": "cybrix-original-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --import tsx src/server.ts",
+    "start": "node --import tsx src/server.ts",
+    "seed": "node --import tsx src/seed.ts"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.4.7",
+    "nodemailer": "^6.9.16",
+    "zod": "^3.24.2",
+    "tsx": "^4.19.2",
+    "express-rate-limit": "^7.5.0",
+    "cors": "^2.8.5",
+    "sanitize-html": "^2.14.0",
+    "date-fns": "^3.6.0"
+  }
+}

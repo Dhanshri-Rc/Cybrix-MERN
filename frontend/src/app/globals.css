@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 193 60% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 193 60% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 193 60% 13%;
+    --primary: 174 93% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 165 39% 96%;
+    --secondary-foreground: 193 60% 13%;
+    --muted: 165 39% 96%;
+    --muted-foreground: 191 16% 34%;
+    --accent: 174 93% 24%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 173 22% 85%;
+    --input: 173 22% 85%;
+    --ring: 174 93% 24%;
+    --chart-1: 193 60% 13%;
+    --chart-2: 215 91% 25%;
+    --chart-3: 180 50% 50%;
+    --chart-4: 300 70% 60%;
+    --chart-5: 60 90% 45%;
+    --radius: 0.75rem;
+    --sidebar-background: 193 60% 13%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 193 60% 13%;
+    --sidebar-accent: 184 32% 30%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 184 32% 30%;
+    --sidebar-ring: 0 0% 100%;
+  }
+  .dark {
+    --background: 193 60% 13%;
+    --foreground: 0 0% 98%;
+    --card: 193 60% 13%;
+    --card-foreground: 0 0% 98%;
+    --popover: 193 60% 13%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 193 60% 13%;
+    --secondary: 215 91% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 91% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 100%;
+    --accent-foreground: 193 60% 13%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 91% 15%;
+    --input: 215 91% 15%;
+    --ring: 0 0% 100%;
+    --chart-1: 0 0% 100%;
+    --chart-2: 193 60% 13%;
+    --chart-3: 350 77.8% 51.2%;
+    --chart-4: 28 80% 53.1%;
+    --chart-5: 280 65.9% 55.1%;
+    --sidebar-background: 224 57% 18%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 193 60% 13%;
+    --sidebar-accent: 215 91% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 215 91% 15%;
+    --sidebar-ring: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+
+  h1 {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl;
+  }
+
+  .prose p {
+    text-align: justify;
+  }
+  
+  /* CKEditor styles override */
+  .ck-editor__editable_inline {
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    min-height: 150px;
+  }
+
+  .ck-editor__editable_inline:focus {
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+    --tw-ring-color: hsl(var(--ring));
+    --tw-ring-offset-width: 2px;
+  }
+
+  .ck.ck-toolbar {
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+}
+
+@layer components {
+    .highlight-card {
+        @apply bg-card rounded-xl p-1 grid shadow-md;
+        grid-template-rows: 192px 1fr;
+    }
+    .highlight-card .visual {
+        @apply rounded-lg overflow-hidden;
+    }
+     .highlight-card .visual .img {
+        @apply block w-full h-full object-cover;
+    }
+    .highlight-card .content {
+        @apply grid content-between p-4 gap-6 text-card-foreground;
+    }
+    .highlight-card .content-wrapper {
+        @apply grid gap-2;
+    }
+    .highlight-card .title {
+        @apply font-headline text-lg font-semibold;
+    }
+    .highlight-card .desc {
+        @apply font-body text-sm text-muted-foreground;
+    }
+    .highlight-card .card-link {
+        @apply font-headline text-sm font-semibold text-primary flex items-center gap-2;
+    }
+    .highlight-card .card-link:hover {
+        @apply underline;
+    }
+    .highlight-card .card-link::before {
+        @apply content-['→'] bg-primary text-primary-foreground rounded-md inline-grid place-items-center w-6 h-6 font-bold;
+    }
+
+    .section {
+        container-type: inline-size;
+    }
+
+    .cards {
+        --_carousel-inline-padding: theme(spacing.3);
+        display: grid;
+        gap: theme(spacing.3);
+        grid-auto-flow: column;
+        grid-template-rows: 200px 1fr;
+        width: 100%;
+        list-style: none;
+        min-height: 600px;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        padding-block: theme(spacing.7);
+        padding-inline: var(--_carousel-inline-padding);
+        scroll-behavior: smooth;
+        scroll-padding-inline: var(--_carousel-inline-padding);
+        scroll-snap-type: inline mandatory;
+    }
+
+    @media (min-width: 768px) {
+        .cards {
+            --_carousel-inline-padding: theme(spacing.7);
+        }
+    }
+
+    .card {
+        scroll-snap-align: start;
+        background-color: hsl(var(--card));
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-2);
+        display: grid;
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+        padding: theme(spacing.2);
+        width: min(75cqi, 400px);
+    }
+
+    .card .visual {
+        border-radius: var(--radius-sm);
+        overflow: clip;
+    }
+
+    .card .img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background-color: hsl(var(--muted));
+    }
+
+    .card .content {
+        display: grid;
+        align-content: space-between;
+        padding: theme(spacing.3);
+        gap: theme(spacing.7);
+        color: hsl(var(--card-foreground));
+    }
+
+    .card .content-wrapper {
+        display: grid;
+        gap: theme(spacing.3);
+    }
+
+    .card .title {
+        font-weight: 500;
+        font-size: 1.25rem;
+        line-height: 1.2;
+        font-family: 'Lexend', sans-serif;
+        text-wrap: pretty;
+    }
+
+    .card .desc {
+        font-weight: 400;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        font-family: 'Inter', sans-serif;
+        text-wrap: pretty;
+    }
+
+    .card .card-link {
+        --_icon-bg: hsl(var(--primary));
+        font-weight: 500;
+        font-size: 0.875rem;
+        line-height: 1;
+        font-family: 'Lexend', sans-serif;
+        color: hsl(var(--primary));
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+
+    }
+
+    .card .card-link:hover {
+        --_icon-bg: color-mix(in oklch, hsl(var(--primary)), hsl(var(--foreground)) 8%);
+    }
+
+    .card .card-link::before {
+        display: grid;
+        place-items: center;
+        background-color: var(--_icon-bg);
+        color: hsl(var(--primary-foreground));
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: var(--radius-sm);
+        content: '→';
+        font-weight: 700;
+    }
+}
+
+
+@layer utilities {
+  @keyframes scroll-x {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+   @keyframes scroll-y {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  .animation-paused {
+    animation-play-state: paused;
+  }
+  
+}
+
+/* Cybrix public theme */
+header.sticky > div:first-child, footer.bg-primary, main .bg-gray-800 { background:#0e353b }
+header.sticky { background:white; box-shadow:0 2px 16px #093e4514 }
+header.sticky nav a,footer a,button,a.inline-flex { transition: color .22s,background .22s,transform .22s,box-shadow .22s }
+footer a:hover { color:#6ff3d7 }
+footer,main { overflow-wrap:anywhere }
+main .grid > *,footer .grid > * { min-width:0 }
+main .container { margin-inline:auto }
+.home-hero { background:#0e353b; min-height:clamp(500px,65vh,650px) }
+.hero-photo { animation:drift 26s ease-in-out infinite alternate }
+.hero-shade {background:linear-gradient(110deg,#042c33ba,#05232bbf 50%,#03443e91)}
+.home-hero .container,.inner-hero .cybrix-card { animation:enter .7s ease-out both }
+.portfolio { display:inline-flex; align-items:center; gap:14px; color:#97ffe3; letter-spacing:.22em; text-transform:uppercase; font-size:.79rem; font-weight:700; margin-bottom:18px }
+.portfolio:before,.portfolio:after { content:""; width:34px; height:1px; background:currentColor }
+.home-hero a.bg-primary { background:#55e3bd; color:#072f31 }
+.home-hero a.inline-flex { border-radius:9px; min-height:50px }
+.home-hero a.inline-flex:hover,header.sticky button.bg-primary:hover { transform:translateY(-3px); box-shadow:0 10px 22px #08263130 }
+.home-hero a.bg-primary:hover { background:#94f4d7 }
+.inner-hero { background:#e3f6f0; isolation:isolate; overflow:hidden; min-height:330px; padding:3rem 1rem }
+.inner-hero > img { opacity:.12; z-index:-1 }
+.inner-hero > img:nth-of-type(n+2) { opacity:0; animation:fade-photo 14s infinite }
+.inner-hero > .absolute:not(img) { display:none }
+.inner-hero > .cybrix-card { background:transparent; border:0; box-shadow:none; backdrop-filter:none; color:#0e353b }
+.inner-hero .cybrix-card :is(p,h1) { color:inherit; text-shadow:none; text-wrap:balance }
+.inner-hero .cybrix-card p { margin-inline:auto; color:#284b50 }
+#services .cybrix-card { border:0; box-shadow:none }
+.service { padding:1rem; transition:transform .3s,background .3s,box-shadow .3s; border-radius:14px }
+.service-icon { transition:background .3s,transform .3s }
+.service:hover { transform:translateY(-5px); background:white; box-shadow:0 14px 35px #06473f12 }
+.service:hover .service-icon { transform:rotate(-8deg) scale(1.12); background:#bcf6e5 }
+main .cybrix-card:has(a):hover { box-shadow:0 13px 36px #094e4621; border-color:#63cbb7 }
+#partners:hover .animate-scroll-x { animation-play-state:paused }
+#partners img { height:92px; width:155px; object-fit:cover; border-radius:10px }
+#partners .h-16 { height:96px }
+:focus-visible { outline:3px solid #169b86; outline-offset:3px }
+@keyframes drift { to { transform:scale(1.11) } }
+@keyframes enter { from { opacity:0; transform:translateY(16px) } }
+@keyframes fade-photo { 10%,45% {opacity:.12} 0%,55%,100% {opacity:0} }
+@media(max-width:767px){
+  .home-hero h1 {font-size:3.4rem}
+  .home-hero .mt-8 { margin-inline:auto; max-width:260px }
+  .inner-hero .cybrix-card > div {padding:1rem .25rem}
+  main h1 {font-size:clamp(1.85rem,8vw,2.5rem)!important;line-height:1.14!important}
+  main .home-hero h1 {font-size:3.4rem!important}
+  main h2 {font-size:clamp(1.55rem,7vw,2rem);line-height:1.2}
+  #services .cybrix-card > div {padding:1rem}
+  footer form {flex-direction:column;gap:12px}
+  footer form button {width:100%; margin:0!important}
+  main :is(button,a.inline-flex) {max-width:100%;white-space:normal;height:auto;min-height:40px}
+  main .prose p {text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after { animation:none!important; transition:none!important;scroll-behavior:auto!important }
+ #partners .overflow-hidden {overflow-x:auto;mask-image:none}
+}
+a[aria-label="Chat on WhatsApp"] svg { height:28px; width:28px }
+header button[aria-haspopup="dialog"] svg {height:24px;width:24px}

@@ -1,0 +1,75 @@
+// src/components/layout/super-admin-sidebar.tsx
+
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarTrigger,
+  SidebarMenuBadge
+} from "@/components/ui/sidebar";
+import { Logo } from "@/components/icons";
+import { Users, BookCopy, LogOut, HelpCircle, Briefcase, CalendarDays, Presentation, FileText, Settings, LayoutTemplate } from "lucide-react";
+import Link from "@/compat/link";
+import { usePathname } from "@/compat/navigation";
+
+interface SuperAdminSidebarProps {
+  pendingEnquiriesCount?: number;
+}
+
+const menuItems = [
+  { href: "/super-admin/sub-admins", label: "Sub Admins", icon: Users },
+  { href: "/super-admin/submissions", label: "Submissions", icon: FileText },
+  { href: "/super-admin/journals", label: "Journal List", icon: BookCopy },
+  { href: "/super-admin/internships", label: "Internships", icon: Briefcase },
+  { href: "/super-admin/conferences", label: "Conferences", icon: CalendarDays },
+  { href: "/super-admin/webinars", label: "Webinars", icon: Presentation },
+  { href: "/super-admin/enquiries", label: "Admin Enquiries", icon: HelpCircle, badgeId: "enquiries" },
+  { href: "/super-admin/cms-pages", label: "CMS Pages", icon: LayoutTemplate },
+  { href: "/super-admin/settings", label: "Settings", icon: Settings },
+];
+
+export default function SuperAdminSidebar({ pendingEnquiriesCount = 0 }: SuperAdminSidebarProps) {
+  const pathname = usePathname();
+  const badgeClass = "bg-red-500 text-white";
+
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <div className="flex items-center justify-center gap-2">
+            <Logo className="h-10 w-10" />
+            <span className="text-lg font-semibold">Cybrix</span>
+        </div>
+        <SidebarTrigger />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <Link href={item.href}>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith(item.href)}
+                  tooltip={item.label}
+                >
+                  <item.icon />{item.label}
+                  {item.badgeId === 'enquiries' && pendingEnquiriesCount > 0 && (
+                    <SidebarMenuBadge className={badgeClass}>{pendingEnquiriesCount}</SidebarMenuBadge>
+                  )}
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter>
+        <Link onClick={()=>{sessionStorage.removeItem("cybrixToken");sessionStorage.removeItem("cybrixRole");localStorage.removeItem("currentUserEmail")}} href="/">
+          <SidebarMenuButton tooltip="Logout"><LogOut />Logout</SidebarMenuButton>
+        </Link>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

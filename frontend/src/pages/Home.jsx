@@ -174,38 +174,105 @@ const partnerLogos = [
 ];
 
 function IndexedJournalsSection() {
-    return (<section id="highlights" className="w-full py-12 md:py-20 bg-secondary">
+  return (
+    <section
+      id="highlights"
+      className="w-full bg-secondary py-14 md:py-20"
+    >
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">Indexed Journals</div>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Publish in High-Impact Journals</h2>
-            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We provide comprehensive support for publishing in a wide range of prestigious, indexed journals.
-            </p>
-          </div>
+
+        {/* Section Heading */}
+
+        <div className="mx-auto max-w-3xl text-center">
+
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+            Indexed Journals
+          </span>
+
+          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            Publish in High-Impact Journals
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            We provide comprehensive support for publishing
+            in a wide range of prestigious, indexed journals.
+          </p>
+
         </div>
-        <div className="mx-auto mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {indexedJournalCategories.map(category => (<Card key={category.title} className="group overflow-hidden rounded-lg shadow-lg transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl">
-              <div className="relative h-48 w-full">
-                <Image src={category.imageSrc} alt={category.title} layout="fill" objectFit="cover" className="transition-transform duration-300 group-hover:scale-105" data-ai-hint={category.imageHint}/>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"/>
+
+        {/* Journal Cards */}
+
+        <div className="mt-12 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          {indexedJournalCategories.map((category) => (
+
+            <Card
+              key={category.title}
+              className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-background shadow-sm transition-all duration-500 ease-in-out hover:-translate-y-2 hover:border-primary/40 hover:shadow-xl"
+            >
+
+              {/* Card Image */}
+
+              <div className="relative h-[200px] w-full shrink-0 overflow-hidden">
+
+                <img
+                  src={category.imageSrc}
+                  alt={category.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-110"
+                />
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+
               </div>
-              <CardContent className="p-4">
-                <h3 className="text-lg font-bold text-primary">{category.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground line-clamp-3">{category.description}</p>
+
+              {/* Card Content */}
+
+              <CardContent className="flex flex-1 flex-col px-5 pb-3 pt-5">
+
+                <h3 className="min-h-[56px] text-lg font-bold leading-7 text-primary">
+                  {category.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {category.description}
+                </p>
+
               </CardContent>
-              <CardFooter>
-                 <Button variant="link" asChild className="p-0">
-                    <Link href="/publications">
-                        Learn more <ArrowRight className="ml-2 h-4 w-4"/>
-                    </Link>
-                 </Button>
+
+              {/* Card Footer */}
+
+              <CardFooter className="mt-auto px-5 pb-5 pt-3">
+
+                <Button
+                  variant="link"
+                  asChild
+                  className="group/btn h-auto p-0 font-semibold text-primary"
+                >
+
+                  <Link
+                    href="/publications"
+                    className="inline-flex items-center gap-2"
+                  >
+                    Learn More
+
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+
+                  </Link>
+
+                </Button>
+
               </CardFooter>
-            </Card>))}
+
+            </Card>
+
+          ))}
+
         </div>
+
       </div>
-    </section>);
+    </section>
+  );
 }
 function HeroBackgroundVideo() {
     const ref = useRef(null);

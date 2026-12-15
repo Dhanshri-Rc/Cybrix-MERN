@@ -1,0 +1,45 @@
+// src/services/settingsService.js
+'use server';
+import { db } from "../lib/mongo.js";
+import { doc, getDoc, setDoc, serverTimestamp } from "../lib/mongo.js";
+import { z } from 'zod';
+const settingsCollectionId = 'settings';
+const paymentDocId = 'payment';
+const paymentUrlSchema = z.string().url("Invalid URL format.");
+export async function updatePaymentUrl(url) {
+    try {
+        const validation = paymentUrlSchema.safeParse(url);
+        if (!validation.success) {
+            return { success: false, message: validation.error.errors[0].message };
+        }
+        const settingsRef = doc(db, settingsCollectionId, paymentDocId);
+        await setDoc(settingsRef, {
+            url: validation.data,
+            updatedAt: serverTimestamp(),
+        });
+        return { success: true, message: "Payment URL updated successfully." };
+    }
+    catch (error) {
+        console.error("Error updating payment URL:", error);
+        const message = error instanceof Error ? error.message : "An unexpected error occurred.";
+        return { success: false, message: `Failed to update URL: ${message}` };
+    }
+}
+export async function getPaymentUrl() {
+    try {
+        const settingsRef = doc(db, settingsCollectionId, paymentDocId);
+        const docSnap = await getDoc(settingsRef);
+        if (docSnap.exists()) {
+            const data = docSnap.data();
+            return { success: true, url: data.url, message: "URL fetched successfully." };
+        }
+        else {
+            return { success: true, url: "", message: "No payment URL is set." };
+        }
+    }
+    catch (error) {
+        console.error("Error fetching payment URL:", error);
+        const message = error instanceof Error ? error.message : "An unexpected error occurred.";
+        return { success: false, url: "", message: `Failed to fetch URL: ${message}` };
+    }
+}

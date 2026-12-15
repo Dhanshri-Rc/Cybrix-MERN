@@ -315,7 +315,7 @@ main .container { margin-inline:auto }
 .service:hover .service-icon { transform:rotate(-8deg) scale(1.12); background:#bcf6e5 }
 main .cybrix-card:has(a):hover { box-shadow:0 13px 36px #094e4621; border-color:#63cbb7 }
 #partners:hover .animate-scroll-x { animation-play-state:paused }
-#partners img { height:92px; width:155px; object-fit:cover; border-radius:10px }
+#partners img { height:92px; width:155px; object-fit:contain; border-radius:10px }
 #partners .h-16 { height:96px }
 :focus-visible { outline:3px solid #169b86; outline-offset:3px }
 @keyframes drift { to { transform:scale(1.11) } }

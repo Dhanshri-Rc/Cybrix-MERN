@@ -35,7 +35,7 @@ const iprServicesSubMenu = [
     { href: "/ipr-services/trademark", label: "Trademark", icon: TrendingUp },
 ];
 const conferenceSubMenuLinks = [
-    { href: "/conference/about-conference", label: "About PRI Conference", icon: Info },
+    { href: "/conference/about-conference", label: "About Cybrix Conference", icon: Info },
     { href: "/conference/plan-conference", label: "Plan a Scientific Conference", icon: BookOpen },
     { href: "/conference/awards", label: "Awards & Recognition", icon: Award },
     { href: "/conference/faq", label: "Conference FAQ", icon: HelpCircle },

@@ -274,7 +274,11 @@ function HeroBackgroundVideo() {
 
 export default function HomePage() {
     return (<>
-      <section className="home-hero relative min-h-[520px] py-20 w-full flex items-center justify-center overflow-hidden">
+      {/* <section className="home-hero relative min-h-[520px] py-20 w-full flex items-center justify-center overflow-hidden"> */}
+      <section
+  data-hero
+  className="home-hero relative min-h-[520px] py-20 w-full flex items-center justify-center overflow-hidden"
+>
           <Image src="/photo-1521737604893-d14cc237f11d.jpg" alt="" priority fill className="object-cover hero-photo"/>
           <HeroBackgroundVideo />
           <div className="absolute inset-0 hero-shade"/>

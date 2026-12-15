@@ -4,7 +4,7 @@ const file = "backend/.env";
 if (!existsSync(file)) {
   const config = readFileSync("backend/.env.example", "utf8")
     .replace(/^MONGO_URI=.*$/m, "MONGO_URI=mongodb://127.0.0.1:27017/cybrix")
-    .replace(/^ADMIN_EMAIL=.*$/m, "ADMIN_EMAIL=superadmin@cybrix.com")
+    .replace(/^ADMIN_EMAIL=.*$/m, "ADMIN_EMAIL=admin@cybrix.com")
     .replace(
       /^ADMIN_PASSWORD=.*$/m,
       "ADMIN_PASSWORD=" + randomBytes(18).toString("hex"),

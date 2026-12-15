@@ -1,110 +1,476 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Presentation, BookOpen, Users, Award } from "lucide-react";
+import { useEffect, useRef } from "react";
+import {
+  CheckCircle,
+  Presentation,
+  BookOpen,
+  Users,
+  Award,
+  Globe,
+  ArrowRight,
+} from "lucide-react";
+
+import Link from "@/compat/link";
 import Image from "@/compat/image";
+
 const corePrinciples = [
-    {
-        icon: Users,
-        title: "Fostering Collaboration",
-        description: "We create environments that encourage networking and interdisciplinary collaboration among academics, researchers, and industry professionals."
-    },
-    {
-        icon: Presentation,
-        title: "Promoting Innovation",
-        description: "Our conferences are platforms for showcasing cutting-edge research and innovative ideas that have the potential to shape the future."
-    },
-    {
-        icon: CheckCircle,
-        title: "Ensuring Quality",
-        description: "Through a rigorous peer-review process, we maintain the highest standards of academic integrity and quality for all presented work."
-    },
-    {
-        icon: Award,
-        title: "Global Reach",
-        description: "We aim to bring together diverse perspectives from around the world to enrich discussions and broaden the impact of research."
-    }
+  {
+    icon: Users,
+    title: "Fostering Collaboration",
+    description:
+      "We create environments that encourage networking and interdisciplinary collaboration among academics, researchers, and industry professionals.",
+  },
+  {
+    icon: Presentation,
+    title: "Promoting Innovation",
+    description:
+      "Our conferences are platforms for showcasing cutting-edge research and innovative ideas that have the potential to shape the future.",
+  },
+  {
+    icon: CheckCircle,
+    title: "Ensuring Quality",
+    description:
+      "Through a rigorous peer-review process, we maintain the highest standards of academic integrity and quality for all presented work.",
+  },
+  {
+    icon: Globe,
+    title: "Global Reach",
+    description:
+      "We aim to bring together diverse perspectives from around the world to enrich discussions and broaden the impact of research.",
+  },
 ];
+
 const conferenceServices = [
-    {
-        icon: Presentation,
-        title: "Event Management",
-        description: "Comprehensive planning and execution for conferences of all sizes."
-    },
-    {
-        icon: BookOpen,
-        title: "Proceedings Publication",
-        description: "Ensuring your research reaches a global audience through indexed publications."
-    },
-    {
-        icon: Users,
-        title: "Speaker & Sponsor Coordination",
-        description: "Connecting your event with leading voices and industry partners."
-    },
-    {
-        icon: Award,
-        title: "Awards & Recognition",
-        description: "Celebrating academic excellence and outstanding contributions."
-    }
+  {
+    icon: Presentation,
+    title: "Event Management",
+    description:
+      "Comprehensive planning and execution for conferences of all sizes.",
+  },
+  {
+    icon: BookOpen,
+    title: "Proceedings Publication",
+    description:
+      "Ensuring your research reaches a global audience through indexed publications.",
+  },
+  {
+    icon: Users,
+    title: "Speaker & Sponsor Coordination",
+    description:
+      "Connecting your event with leading voices and industry partners.",
+  },
+  {
+    icon: Award,
+    title: "Awards & Recognition",
+    description:
+      "Celebrating academic excellence and outstanding contributions.",
+  },
 ];
+
 export default function AboutConferencePage() {
-    return (<div className="bg-secondary/30">
-        <section className="relative w-full py-20 md:py-32 text-center text-white bg-primary">
-             <Image src="/photo-1540575467063-178a50c2df87.jpg" alt="Conference audience" fill className="object-cover opacity-20" data-ai-hint="conference audience"/>
-            <div className="container relative z-10 px-4 md:px-6">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">About Cybrix Conferences</h1>
-                <p className="mt-4 max-w-[900px] mx-auto text-white/90 md:text-xl/relaxed">
-                    Advancing knowledge and fostering innovation by connecting the brightest minds from around the globe.
-                </p>
+
+  const pageRef = useRef(null);
+
+  // Scroll animation without Framer Motion
+
+  useEffect(() => {
+
+    const page = pageRef.current;
+
+    if (!page || !("IntersectionObserver" in window)) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const elements = page.querySelectorAll("[data-reveal]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    elements.forEach((element) => {
+      element.classList.add("reveal-pending");
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+
+  }, []);
+
+  return (
+
+    <div ref={pageRef} className="overflow-hidden bg-background">
+
+      {/* HERO SECTION */}
+
+      <section
+        data-hero
+        className="relative flex min-h-[340px] w-full items-center justify-center overflow-hidden bg-[#10343A] py-20 text-center text-white md:min-h-[420px] md:py-24"
+      >
+
+        <Image
+          src="/photo-1540575467063-178a50c2df87.jpg"
+          alt="Conference audience"
+          fill
+          className="conference-hero-image object-cover"
+        />
+
+        {/* Hero Overlay */}
+
+        <div className="absolute inset-0 bg-[#092F35]/80" />
+
+        <div className="container relative z-10 mx-auto px-5 md:px-6">
+
+          <div className="conference-hero-content mx-auto max-w-4xl">
+
+            <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#5EEAD4] md:text-sm">
+
+              <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+              Connect · Collaborate · Innovate
+
+              <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+            </span>
+
+            <h1 className="mt-5 text-3xl font-semibold  sm:text-4xl md:text-5xl lg:text-5xl">
+
+              About Cybrix Conferences
+
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-white/90 md:text-lg">
+
+              Advancing knowledge and fostering innovation by
+              connecting the brightest minds from around the globe.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* OUR MISSION SECTION */}
+
+      <section className="w-full bg-background py-14 md:py-20">
+
+        <div className="container mx-auto px-5 md:px-6">
+
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+
+            {/* Mission Image */}
+
+            <div
+              data-reveal
+              className="group relative"
+            >
+
+              <div className="relative h-[280px] overflow-hidden rounded-2xl shadow-lg sm:h-[350px] md:h-[400px]">
+
+                <Image
+                  src="/photo-1540575467063-178a50c2df87.jpg"
+                  alt="Academic conference and research collaboration"
+                  fill
+                  className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#10343A]/40 to-transparent" />
+
+              </div>
+
+              <div className="absolute -bottom-3 -right-3 -z-10 hidden h-36 w-36 rounded-2xl bg-primary/10 md:block" />
+
             </div>
-        </section>
-        
-        <section className="relative w-full py-16 md:py-24">
-            <div className="container relative z-10 mx-auto px-4 md:px-6">
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 className="text-3xl font-bold tracking-tight mb-4">Our Mission in Conferencing</h2>
-                        <p className="text-lg text-muted-foreground">
-                             At Cybrix, our mission is to provide a premier platform for researchers, academics, and industry professionals to present and discuss the most recent innovations, trends, and concerns in various fields of engineering and technology.
-                        </p>
-                    </div>
-                    <div className="relative h-96 w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)]">
-                        <div className="w-full animate-scroll-y space-y-4">
-                            {[...corePrinciples, ...corePrinciples].map((principle, index) => (<Card key={`${principle.title}-${index}`} className="bg-background/80 backdrop-blur-sm border-white/20">
-                                    <CardHeader className="flex flex-row items-center gap-4">
-                                        <div className="p-3 bg-primary/10 rounded-full">
-                                            <principle.icon className="h-6 w-6 text-primary"/>
-                                        </div>
-                                        <div>
-                                            <CardTitle className="text-lg text-card-foreground">{principle.title}</CardTitle>
-                                        </div>
-                                    </CardHeader>
-                                </Card>))}
-                        </div>
-                    </div>
-                </div>
+
+
+            {/* Mission Content */}
+
+            <div data-reveal style={{ transitionDelay: "120ms" }}>
+
+              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+
+                Our Mission
+
+              </span>
+
+              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
+
+                Our Mission in Conferencing
+
+              </h2>
+
+              <div className="mb-6 mt-4 h-1 w-14 rounded-full bg-[#0F766E]" />
+
+              <p className="text-base leading-8 text-muted-foreground md:text-lg">
+
+                At Cybrix, our mission is to provide a premier
+                platform for researchers, academics, and industry
+                professionals to present and discuss the most
+                recent innovations, trends, and concerns in
+                various fields of engineering and technology.
+
+              </p>
+
+              <Link
+                href="/conference/plan-conference"
+                className="group mt-7 inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#115E59] hover:shadow-lg"
+              >
+
+                Plan a Conference
+
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+
+              </Link>
+
             </div>
-        </section>
-        
-        <section className="py-16 md:py-24">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl font-bold tracking-tighter">Conference Services</h2>
-                    <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-                        We offer a comprehensive range of services to make your conference a success.
-                    </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* CORE PRINCIPLES SECTION */}
+
+      <section className="w-full bg-[#F0F8F6] py-14 md:py-20">
+
+        <div className="container mx-auto px-5 md:px-6">
+
+          {/* Section Heading */}
+
+          <div data-reveal className="mx-auto max-w-3xl text-center">
+
+            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+
+              What Drives Us
+
+            </span>
+
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+
+              Our Core Principles
+
+            </h2>
+
+            <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-[#0F766E]" />
+
+          </div>
+
+
+          {/* Principle Cards */}
+
+          <div className="mt-10 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+            {corePrinciples.map((principle, index) => (
+
+              <div
+                key={principle.title}
+                data-reveal
+                className="h-full"
+                style={{
+                  transitionDelay: `${index * 100}ms`,
+                }}
+              >
+
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#DCEAE7] bg-white p-6 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-[#0F766E]/40 hover:shadow-xl">
+
+                  {/* Animated Top Border */}
+
+                  <div className="absolute left-0 top-0 h-1 w-0 bg-[#0F766E] transition-all duration-500 group-hover:w-full" />
+
+                  {/* Icon */}
+
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#E5F4F1] text-[#0F766E] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0F766E] group-hover:text-white">
+
+                    <principle.icon className="h-7 w-7" />
+
+                  </div>
+
+                  <h3 className="text-lg font-bold leading-7 text-foreground">
+
+                    {principle.title}
+
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
+
+                    {principle.description}
+
+                  </p>
+
                 </div>
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
-                    {conferenceServices.map((service, index) => (<Card key={service.title} className="group relative overflow-hidden rounded-xl border bg-background text-center shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2">
-                            <CardContent className="p-6">
-                                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"/>
-                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
-                                    <service.icon className="h-8 w-8 text-primary transition-colors duration-300 group-hover:text-white"/>
-                                </div>
-                                <h3 className="text-lg font-bold text-foreground">{service.title}</h3>
-                                <p className="mt-2 text-sm text-muted-foreground">{service.description}</p>
-                            </CardContent>
-                        </Card>))}
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* CONFERENCE SERVICES SECTION */}
+
+      <section className="w-full bg-background py-14 md:py-20">
+
+        <div className="container mx-auto px-5 md:px-6">
+
+          <div data-reveal className="mx-auto max-w-3xl text-center">
+
+            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+
+              What We Offer
+
+            </span>
+
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+
+              Conference Services
+
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+
+              We offer a comprehensive range of services to
+              make your conference a success.
+
+            </p>
+
+            <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-[#0F766E]" />
+
+          </div>
+
+
+          {/* Service Cards */}
+
+          <div className="mt-12 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+            {conferenceServices.map((service, index) => (
+
+              <div
+                key={service.title}
+                data-reveal
+                className="h-full"
+                style={{
+                  transitionDelay: `${index * 100}ms`,
+                }}
+              >
+
+                <div className="group relative flex h-full flex-col items-center overflow-hidden rounded-xl border border-border bg-background p-7 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#0F766E]/40 hover:shadow-xl">
+
+                  {/* Background Decoration */}
+
+                  <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-primary/5 transition-transform duration-500 group-hover:scale-150" />
+
+                  {/* Service Icon */}
+
+                  <div className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0F766E] group-hover:text-white">
+
+                    <service.icon className="h-8 w-8" />
+
+                  </div>
+
+                  <h3 className="min-h-[56px] text-lg font-bold leading-7 text-foreground">
+
+                    {service.title}
+
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
+
+                    {service.description}
+
+                  </p>
+
                 </div>
-            </div>
-        </section>
-    </div>);
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* CTA SECTION */}
+
+      <section className="relative overflow-hidden bg-[#10343A] py-14 text-center text-white md:py-16 mb-8">
+
+        <Image
+          src="/photo-1540575467063-178a50c2df87.jpg"
+          alt=""
+          fill
+          className="object-cover"
+        />
+
+        <div className="absolute inset-0 bg-[#10343A]/90" />
+
+        <div
+          data-reveal
+          className="container relative z-10 mx-auto px-5 md:px-6"
+        >
+
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+
+            Plan Your Next Conference
+
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/80">
+
+            Connect with Cybrix to organize your next academic
+            event and bring researchers together.
+
+          </p>
+
+          <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
+
+            <Link
+              href="/conference/plan-conference"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#5EEAD4] px-6 py-3 text-sm font-semibold text-[#10343A] transition-all duration-300 hover:-translate-y-1 hover:bg-[#99F6E4] hover:shadow-lg"
+            >
+
+              Plan a Conference
+
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+
+            </Link>
+
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center justify-center rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#10343A]"
+            >
+
+              Contact Us
+
+            </Link>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  );
 }

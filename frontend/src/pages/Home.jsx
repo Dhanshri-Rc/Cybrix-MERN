@@ -285,7 +285,7 @@ export default function HomePage() {
           <div className="container px-4 md:px-6 z-20 relative text-center text-white">
               <div className="mx-auto max-w-3xl">
                   <Link href="/publications" className="portfolio">Creative Portfolio</Link>
-                  <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight xl:text-7xl">
+                  <h1 className="text-4xl sm:text-5xl font-bold tracking-tight xl:text-7xl">
                       Cybrix
                   </h1>
                   <p className="mt-6 max-w-xl mx-auto text-lg text-white/90 md:text-xl">

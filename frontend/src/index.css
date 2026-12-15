@@ -283,6 +283,8 @@
   
 }
 
+
+
 /* Cybrix public theme */
 header.sticky > div:first-child, footer.bg-primary, main .bg-gray-800 { background:#0e353b }
 header.sticky { background:white; box-shadow:0 2px 16px #093e4514 }

@@ -235,7 +235,7 @@ export default function ScientificGalleryPage() {
             Scientific <span className="text-[#86E8CC]">Gallery</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/95 drop-shadow-sm md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/95 drop-shadow-sm md:text-[17px]">
             A visual journey through groundbreaking research, scientific
             discoveries and memorable moments from our academic conferences.
           </p>

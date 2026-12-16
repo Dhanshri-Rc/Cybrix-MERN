@@ -7,6 +7,7 @@ import {
   Award,
   Globe,
   ArrowRight,
+  CalendarCheck,
 } from "lucide-react";
 
 import Link from "@/compat/link";
@@ -143,7 +144,7 @@ export default function AboutConferencePage() {
 
             </span>
 
-            <h1 className="mt-5 text-3xl font-semibold  sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="mt-5 text-3xl font-bold  sm:text-4xl md:text-5xl lg:text-6xl">
 
               About Cybrix Conferences
 
@@ -413,62 +414,133 @@ export default function AboutConferencePage() {
 
       {/* CTA SECTION */}
 
-      <section className="relative overflow-hidden bg-[#10343A] py-14 text-center text-white md:py-16 mb-8">
+    {/* CTA SECTION */}
 
-        <Image
-          src="/photo-1540575467063-178a50c2df87.jpg"
-          alt=""
-          fill
-          className="object-cover"
-        />
+<section className="bg-[#EDF8F5] px-4 py-6 md:px-8 md:py-8 mb-8">
 
-        <div className="absolute inset-0 bg-[#10343A]/90" />
+  <div
+    data-reveal
+    className="group relative mx-auto overflow-hidden rounded-2xl
+    bg-gradient-to-r from-[#10343A] via-[#105653] to-[#08766B]
+    px-6 py-8 text-white md:px-10 md:py-10 lg:px-12"
+  >
 
-        <div
-          data-reveal
-          className="container relative z-10 mx-auto px-5 md:px-6"
-        >
+    {/* Decorative Background Circles */}
 
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+    <div className="pointer-events-none absolute -right-24 -top-32
+      h-[350px] w-[350px] rounded-full border border-white/10
+      transition-transform duration-1000 group-hover:scale-110"
+    />
 
-            Plan Your Next Conference
+    <div className="pointer-events-none absolute -right-16 -top-24
+      h-[280px] w-[280px] rounded-full border border-white/10"
+    />
+
+    <div className="pointer-events-none absolute -bottom-32 left-1/3
+      h-64 w-64 rounded-full bg-white/[0.04]"
+    />
+
+
+    {/* CTA MAIN CONTENT */}
+
+    <div className="relative z-10 flex flex-col items-center
+      justify-between gap-7 lg:flex-row lg:gap-10">
+
+      {/* LEFT SIDE CONTENT */}
+
+      <div className="flex flex-col items-center gap-5
+        text-center sm:flex-row sm:text-left">
+
+        {/* Calendar Icon */}
+
+        <div className="flex h-16 w-16 shrink-0 items-center
+          justify-center rounded-2xl border border-white/15
+          bg-white/10 text-[#86E3CD] backdrop-blur-sm
+          transition-all duration-300
+          group-hover:bg-white/20 md:h-20 md:w-20">
+
+          <CalendarCheck className="h-8 w-8 md:h-9 md:w-9" />
+
+        </div>
+
+
+        {/* HEADING AND DESCRIPTION */}
+
+        <div className="max-w-2xl">
+
+          <h2 className="text-2xl font-bold leading-tight
+            tracking-tight text-white md:text-3xl">
+
+            Plan Your Next{" "}
+
+            <span className="text-[#86E3CD]">
+              Conference
+            </span>
 
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/80">
+          <p className="mt-3 text-sm leading-7
+            text-white/80 md:text-base">
 
             Connect with Cybrix to organize your next academic
             event and bring researchers together.
 
           </p>
 
-          <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
-
-            <Link
-              href="/conference/plan-conference"
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#5EEAD4] px-6 py-3 text-sm font-semibold text-[#10343A] transition-all duration-300 hover:-translate-y-1 hover:bg-[#99F6E4] hover:shadow-lg"
-            >
-
-              Plan a Conference
-
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-
-            </Link>
-
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center justify-center rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#10343A]"
-            >
-
-              Contact Us
-
-            </Link>
-
-          </div>
-
         </div>
 
-      </section>
+      </div>
+
+
+      {/* RIGHT SIDE BUTTONS */}
+
+      <div className="flex shrink-0 flex-wrap items-center
+        justify-center gap-3 lg:justify-end">
+
+        {/* PLAN A CONFERENCE BUTTON */}
+
+        <Link
+          href="/conference/plan-conference"
+          className="group/btn inline-flex items-center justify-center
+          gap-3 rounded-xl bg-[#86E3CD] px-6 py-3
+          text-sm font-semibold text-[#10343A]
+          transition-all duration-300 ease-in-out
+          hover:-translate-y-1 hover:bg-[#A7F3D0]
+          hover:shadow-lg"
+        >
+
+          Plan a Conference
+
+          <ArrowRight className="h-4 w-4 transition-transform
+            duration-300 group-hover/btn:translate-x-1"
+          />
+
+        </Link>
+
+
+        {/* CONTACT US BUTTON */}
+
+        <Link
+          href="/contact-us"
+          className="inline-flex items-center justify-center
+          rounded-xl border border-white/50 bg-white/5
+          px-6 py-3 text-sm font-semibold text-white
+          transition-all duration-300 ease-in-out
+          hover:-translate-y-1 hover:bg-white
+          hover:text-[#10343A] hover:shadow-lg"
+        >
+
+          Contact Us
+
+        </Link>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
     </div>
 

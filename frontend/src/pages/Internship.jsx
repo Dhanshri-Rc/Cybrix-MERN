@@ -173,64 +173,97 @@ export default function InternshipPage() {
 
   return (
     <div ref={pageRef} className="overflow-hidden bg-background">
-      {/* =================================
-                HERO SECTION
-      ================================= */}
+    
 
-      <section
-        data-hero
-        className="relative flex min-h-[340px] w-full items-center justify-center overflow-hidden bg-[#10343A] py-16 text-center text-white md:min-h-[420px] md:py-24"
+  
+
+{/* INTERNSHIP HERO SECTION */}
+
+<section
+  data-hero
+  className="relative flex min-h-[340px] w-full items-center
+  justify-center overflow-hidden bg-[#10343A]
+  py-20 text-center text-white md:min-h-[420px] md:py-24"
+>
+
+  {/* Background Image */}
+
+  <div className="absolute inset-0
+    bg-[url('/internship-hero.jpg')]
+    bg-cover bg-center bg-no-repeat
+    internship-hero-image"
+  />
+
+  {/* Hero Overlay */}
+
+  <div className="absolute inset-0 bg-[#092F35]/65" />
+
+  {/* Hero Content */}
+
+  <div className="container relative z-10 mx-auto px-5 md:px-6">
+
+    <div className="internship-hero-content mx-auto max-w-4xl">
+
+      <span className="inline-flex items-center gap-3 text-xs
+        font-semibold uppercase tracking-[0.2em]
+        text-[#5EEAD4] md:text-sm">
+
+        <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+        Learn · Grow · Succeed
+
+        <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+      </span>
+
+      <h1 className="mt-5 text-3xl font-bold text-white
+        sm:text-4xl md:text-5xl lg:text-6xl">
+
+        Internship Opportunities
+
+      </h1>
+
+      <p className="mx-auto mt-5 max-w-3xl text-base
+        leading-relaxed text-white/90 md:text-lg">
+
+        Gain hands-on experience in the world of academic
+        publishing and research.
+
+      </p>
+
+      <button
+        type="button"
+        onClick={() =>
+          document
+            .getElementById("available-internships")
+            ?.scrollIntoView({
+              behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+              ).matches
+                ? "auto"
+                : "smooth",
+            })
+        }
+        className="group mt-7 inline-flex items-center
+        justify-center gap-3 rounded-lg bg-[#5EEAD4]
+        px-7 py-3 text-sm font-semibold text-[#10343A]
+        transition-all duration-300 hover:-translate-y-1
+        hover:bg-[#99F6E4] hover:shadow-lg"
       >
-        {/* Background Image */}
 
-        <div className="internship-hero-image absolute inset-0">
-          <Image
-            src="/images/internship-hero.jpg"
-            alt="Internship and professional learning"
-            fill
-            className="object-cover object-center"
-          />
-        </div>
+        Explore Internships
 
-        {/* Overlay */}
+        <ArrowDown className="h-4 w-4 transition-transform
+          duration-300 group-hover:translate-y-1"
+        />
 
-        <div className="absolute inset-0 bg-[#092F35]/75" />
+      </button>
 
-        {/* Hero Content */}
+    </div>
 
-        <div className="internship-hero-content container relative z-10 mx-auto px-5 md:px-6">
-          <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#5EEAD4] md:text-sm">
-            <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
-            Learn · Grow · Succeed
-            <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
-          </span>
+  </div>
 
-          <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl lg:text-5xl">
-            Internship Opportunities
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
-            Gain hands-on experience in the world of academic publishing and
-            research.
-          </p>
-
-          <button
-            type="button"
-            onClick={() =>
-              document.getElementById("available-internships")?.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-                  .matches
-                  ? "auto"
-                  : "smooth",
-              })
-            }
-            className="group mt-7 inline-flex items-center gap-2 rounded-lg bg-[#5EEAD4] px-6 py-3 text-sm font-semibold text-[#10343A] transition-all duration-300 hover:-translate-y-1 hover:bg-[#99F6E4] hover:shadow-lg"
-          >
-            Explore Internships
-            <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
-          </button>
-        </div>
-      </section>
+</section>
 
       {/* =================================
                 BENEFITS SECTION
@@ -482,48 +515,113 @@ export default function InternshipPage() {
                 CTA SECTION
       ================================= */}
 
-      <section className="relative overflow-hidden bg-[#10343A] py-14 text-center text-white md:py-16">
-        {/* Background Image */}
+      {/* CTA SECTION */}
 
-        <Image
-          src="/images/internship-cta.jpg"
-          alt=""
-          fill
-          className="object-cover object-center"
-        />
+<section className="bg-[#EDF8F5] px-4 py-6 md:px-8 md:py-8">
 
-        <div className="absolute inset-0 bg-[#10343A]/90" />
+  <div
+    data-internship-reveal
+    className="group relative mx-auto overflow-hidden rounded-2xl
+    bg-gradient-to-r from-[#10343A] via-[#105653] to-[#08766B]
+    px-6 py-8 text-white md:px-10 md:py-10 lg:px-12"
+  >
 
-        {/* Decorative Circles */}
+    {/* Decorative Background Circles */}
 
-        <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full border border-white/10" />
+    <div className="pointer-events-none absolute -right-24 -top-32
+      h-[350px] w-[350px] rounded-full border border-white/10
+      transition-transform duration-1000 group-hover:scale-110"
+    />
 
-        <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full border border-white/10" />
+    <div className="pointer-events-none absolute -right-16 -top-24
+      h-[280px] w-[280px] rounded-full border border-white/10"
+    />
 
-        {/* CTA Content */}
+    <div className="pointer-events-none absolute -bottom-32 left-1/3
+      h-64 w-64 rounded-full bg-white/[0.04]"
+    />
 
-        <div
-          data-internship-reveal
-          className="container relative z-10 mx-auto px-5 md:px-6"
-        >
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Start Your Professional Journey
+
+    {/* MAIN CTA CONTENT */}
+
+    <div className="relative z-10 flex flex-col items-center
+      justify-between gap-7 lg:flex-row lg:gap-10">
+
+      {/* LEFT SIDE CONTENT */}
+
+      <div className="flex flex-col items-center gap-5
+        text-center sm:flex-row sm:text-left">
+
+        {/* Internship Icon */}
+
+        <div className="flex h-16 w-16 shrink-0 items-center
+          justify-center rounded-2xl border border-white/15
+          bg-white/10 text-[#86E3CD] backdrop-blur-sm
+          transition-all duration-300 group-hover:bg-white/20
+          md:h-20 md:w-20">
+
+          <GraduationCap className="h-8 w-8 md:h-10 md:w-10" />
+
+        </div>
+
+
+        {/* Heading and Description */}
+
+        <div className="max-w-3xl">
+
+          <h2 className="text-2xl font-bold leading-tight
+            tracking-tight text-white md:text-3xl">
+
+            Start Your{" "}
+
+            <span className="text-[#86E3CD]">
+              Professional Journey
+            </span>
+
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/80">
-            Take the next step towards your academic and professional goals with
-            Cybrix.
+          <p className="mt-3 text-sm leading-7
+            text-white/80 md:text-base">
+
+            Take the next step towards your academic and
+            professional goals with Cybrix.
+
           </p>
 
-          <Link
-            href="/contact-us"
-            className="group mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-[#5EEAD4] px-7 py-3 text-sm font-semibold text-[#10343A] transition-all duration-300 hover:-translate-y-1 hover:bg-[#99F6E4] hover:shadow-lg"
-          >
-            Contact Us
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
         </div>
-      </section>
+
+      </div>
+
+
+      {/* RIGHT SIDE BUTTON */}
+
+      <div className="flex shrink-0 items-center justify-center">
+
+        <Link
+          href="/contact-us"
+          className="group/btn inline-flex items-center
+          justify-center gap-3 rounded-xl bg-[#86E3CD]
+          px-7 py-3.5 text-sm font-semibold text-[#10343A]
+          transition-all duration-300 ease-in-out
+          hover:-translate-y-1 hover:bg-[#A7F3D0]
+          hover:shadow-lg"
+        >
+
+          Contact Us
+
+          <ArrowRight className="h-5 w-5 transition-transform
+            duration-300 group-hover/btn:translate-x-1"
+          />
+
+        </Link>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
     </div>
   );
 }

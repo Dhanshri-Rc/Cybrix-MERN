@@ -30,29 +30,59 @@ export default function AwardsPage() {
         { src: "/photo-1523580494863-6f3031224c94.jpg", alt: "Award Trophy", hint: "award trophy" }
     ];
     return (<div className="bg-secondary/30">
-        <BannerCarousel images={bannerImages}>
-            <Card className="relative z-20 w-full max-w-3xl bg-background/80 backdrop-blur-sm text-center">
-                <CardContent className="p-8 md:p-12">
-                    <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight xl:text-6xl mt-2">
-                        Awards & Recognition
-                    </h1>
-                    <p className="mt-6 max-w-xl mx-auto text-lg text-foreground/80 md:text-xl">
-                        Cybrix is committed to celebrating excellence in research and innovation. Our awards honor the outstanding contributions of researchers and scholars who are pushing the boundaries of knowledge.
-                    </p>
-                </CardContent>
-            </Card>
-        </BannerCarousel>
+       {/* ================= HERO SECTION ================= */}
 
-        <section className="w-full py-16 md:py-24 bg-background">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl transform transition-transform duration-500 hover:scale-105">
-                         <Image src="/photo-1523580494863-6f3031224c94.jpg" alt="Award Trophy" data-ai-hint="award trophy" fill className="object-cover"/>
+<section className="relative isolate flex min-h-[350px] w-full items-center justify-center overflow-hidden bg-[#062B30] md:min-h-[400px]">
+
+  {/* Background Image */}
+
+  <img
+    src="/photo-1540575467063-178a50c2df87.jpg"
+    alt="Conference Awards and Recognition"
+    className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+  />
+
+  {/* Background Overlay */}
+
+  <div className="absolute inset-0 -z-10 bg-[#062B30]/70" />
+
+  {/* Hero Content */}
+
+  <div className="relative z-10 mx-auto max-w-5xl px-5 py-16 text-center md:py-20">
+
+    <h1 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
+
+      Awards &{" "}
+
+      <span className="text-[#86E8CC]">
+        Recognition
+      </span>
+
+    </h1>
+
+    <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-white/90 md:text-[17px] md:leading-7">
+
+      Cybrix is committed to celebrating excellence in research
+      and innovation. Our awards honor the outstanding contributions
+      of researchers and scholars who are pushing the boundaries
+      of knowledge.
+
+    </p>
+
+  </div>
+
+</section>
+
+        <section className="w-full py-12 md:py-16 lg:py-14 bg-background">
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+                <div className="grid items-center gap-7 md:grid-cols-2 md:gap-8 lg:gap-12">
+                    <div className="group relative aspect-video overflow-hidden rounded-xl shadow-md md:aspect-auto md:min-h-[300px] md:self-stretch">
+                         <Image src="/photo-1523580494863-6f3031224c94.jpg" alt="Award Trophy" data-ai-hint="award trophy" fill className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"/>
                     </div>
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                          <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm font-semibold text-primary">Celebrating Excellence</div>
-                        <h2 className="text-3xl font-bold tracking-tighter">Honoring Groundbreaking Research</h2>
-                        <p className="text-muted-foreground text-justify">
+                        <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Honoring Groundbreaking Research</h2>
+                        <p className="text-left leading-7 text-muted-foreground">
                             The Cybrix Awards program is designed to recognize and celebrate the exceptional achievements of individuals and teams whose work demonstrates scientific rigor, innovation, and the potential for significant impact. By acknowledging these contributions, we aim to inspire the next generation of researchers and foster a culture of excellence within the global academic community. Each award is a testament to the dedication and intellectual curiosity that drives scientific progress forward.
                         </p>
                     </div>
@@ -60,24 +90,24 @@ export default function AwardsPage() {
             </div>
         </section>
 
-        <section className="w-full pb-16 md:pb-24">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold tracking-tighter">Award Categories</h2>
-                    <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
+        <section className="w-full py-6 md:py-16 lg:py-8">
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+                <div className="mb-8 text-center md:mb-10">
+                    <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Award Categories</h2>
+                    <p className="mx-auto mt-3 max-w-2xl text-balance leading-7 text-muted-foreground">
                         We are proud to offer a variety of awards to recognize outstanding work across different formats and career stages.
                     </p>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {awardCategories.map((award, index) => (<Card key={index} className="text-center flex flex-col transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl border-primary/10">
-                    <CardHeader className="items-center">
-                        <div className="p-4 bg-primary/10 rounded-full w-fit mb-3">
-                        <award.icon className="h-8 w-8 text-primary"/>
+                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 xl:gap-6">
+                {awardCategories.map((award, index) => (<Card key={index} className="flex h-full flex-col rounded-xl border-primary/10 text-center shadow-sm hover:shadow-md motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1">
+                    <CardHeader className="items-center space-y-0 px-5 pb-3 pt-6 lg:px-4 xl:px-6">
+                        <div className="mb-4 w-fit rounded-full bg-primary/10 p-3">
+                        <award.icon className="h-7 w-7 text-primary"/>
                         </div>
-                        <CardTitle>{award.title}</CardTitle>
+                        <CardTitle className="flex items-center justify-center text-balance text-lg font-semibold leading-6 lg:min-h-[3rem]">{award.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="flex-grow">
-                        <p className="text-muted-foreground">{award.description}</p>
+                    <CardContent className="flex-grow px-5 pb-6 lg:px-4 xl:px-6">
+                        <p className="text-sm leading-6 text-muted-foreground">{award.description}</p>
                     </CardContent>
                     </Card>))}
                 </div>

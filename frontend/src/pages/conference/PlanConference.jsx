@@ -62,11 +62,11 @@ export default function PlanConferencePage() {
         {/* Hero Content */}
 
         <div className="relative z-10 mx-auto w-full min-w-0 max-w-5xl px-5 py-12 text-center sm:py-16 md:py-20">
-          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+          <h1 className="text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
             Plan Your Next <span className="text-[#86E8CC]">Conference</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/90 md:text-lg md:leading-8">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/90 md:text-[17px] md:leading-8">
             Partner with Cybrix to organise a scientific conference, from the
             first call for papers to the publication of proceedings.
           </p>

@@ -1,8 +1,5 @@
 import { FileUp, Search, UserCheck, MessageSquare, CheckCircle } from "lucide-react";
 import React from "react";
-import Image from "@/compat/image";
-import { Card, CardContent } from "@/components/ui/card";
-import BannerCarousel from "@/components/ui/banner-carousel";
 const reviewSteps = [
     {
         icon: FileUp,
@@ -30,73 +27,83 @@ const reviewSteps = [
         description: "The revised manuscript is reassessed, and upon final approval, it proceeds to the publication stage."
     }
 ];
+
 export default function PeerReviewPage() {
-    const bannerImages = [
-        { src: "/peer-review.png", alt: "Peer Review Process", hint: "research paper" }
-    ];
-    return (<div className="bg-background">
-            <BannerCarousel images={bannerImages}>
-                <Card className="relative z-20 w-full max-w-3xl bg-background/80 backdrop-blur-sm text-center">
-                    <CardContent className="p-8 md:p-12">
-                        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight xl:text-6xl mt-2">
-                            Upholding Academic Integrity
-                        </h1>
-                        <p className="mt-6 max-w-xl mx-auto text-lg text-foreground/80 md:text-xl">
-                            Our commitment to quality through a rigorous, transparent, and constructive peer-review process.
-                        </p>
-                    </CardContent>
-                </Card>
-            </BannerCarousel>
+  return (
+    <div className="bg-white text-[#0E353B]">
+      <section className="relative isolate flex min-h-[330px] items-center justify-center overflow-hidden bg-[#062B30] px-5 py-16 text-center md:min-h-[390px]">
+        <img
+          src="/peer-review.png"
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#062B30]/75" />
+        <div className="max-w-5xl">
+          <h1 className="text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
+            Upholding <span className="text-[#98F0D5]">Academic Integrity</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-7 text-white sm:text-[17px]">
+            Follow your manuscript through editorial screening, independent review
+            and revisions to the final publication decision.
+          </p>
+        </div>
+      </section>
 
-             <section className="w-full py-16 md:py-24 bg-secondary/30">
-                <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <div className="relative aspect-square rounded-xl overflow-hidden shadow-2xl transform transition-transform duration-500 hover:scale-105">
-                            <Image src="/photo-1556740738-b6a63e27c4df.jpg" alt="Collaborative Review" data-ai-hint="team collaboration" fill className="object-cover"/>
-                        </div>
-                        <div className="space-y-6">
-                             <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm font-semibold text-primary">Our Philosophy</div>
-                            <h2 className="text-3xl font-bold tracking-tighter">A Foundation of Trust & Quality</h2>
-                            <p className="text-muted-foreground text-justify text-lg">
-                                At Cybrix, we believe that rigorous peer review is the cornerstone of high-quality academic publishing. Our process is designed not only to validate research but also to provide constructive feedback that enhances the final publication. By engaging independent experts, we ensure that every article meets the highest standards of scientific merit, originality, and significance, thereby fostering trust within the global research community.
-                            </p>
-                        </div>
-                    </div>
+      <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-20">
+        <section aria-labelledby="philosophy" className="grid gap-6 md:grid-cols-2 md:items-center lg:grid-cols-1">
+          <div>
+            <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#087568]">
+              <span className="h-0.5 w-8 bg-[#087568]" /> Our philosophy
+            </p>
+            <h2 id="philosophy" className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+              A Foundation of Trust &amp; Quality
+            </h2>
+            <p className="mt-5 leading-7 text-slate-600">
+              At Cybrix, independent experts assess the originality, scientific
+              merit and significance of each manuscript sent for review.
+            </p>
+            <p className="mt-3 leading-7 text-slate-600">
+              Their feedback helps authors clarify their methods, address gaps
+              in the evidence and explain why their findings matter.
+            </p>
+          </div>
+          <div className="group overflow-hidden rounded-2xl md:h-full lg:h-auto">
+            <img
+              src="/photo-1517048676732-d65bc937f952.jpg"
+              alt="Colleagues reviewing documents around a table"
+              loading="lazy"
+              className="aspect-[16/9] h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105 lg:aspect-[4/3] lg:h-auto"
+            />
+          </div>
+        </section>
+
+        <section aria-labelledby="review-process" className="min-w-0 rounded-2xl bg-[#F1F8F6] px-4 py-7 sm:p-9">
+          <h2 id="review-process" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Our <span className="text-[#087568]">Peer Review</span> Process
+          </h2>
+          <ol className="mt-7">
+            {reviewSteps.map(({ icon: Icon, title, description }, index) => (
+              <li key={title} className="group relative flex gap-3 pb-7 last:pb-0 sm:gap-5">
+                {index < reviewSteps.length - 1 && (
+                  <span aria-hidden="true" className="absolute bottom-0 left-5 top-10 w-px bg-[#B3D9D0] sm:left-6 sm:top-12" />
+                )}
+                <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#B3D9D0] bg-white text-[#087568] transition-colors group-hover:bg-[#087568] group-hover:text-white sm:h-12 sm:w-12">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#087568]">
+                    Step {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1 text-lg font-bold leading-6">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+                    {description}
+                  </p>
                 </div>
-            </section>
-
-            <section className="bg-background py-16 md:py-24">
-                <div className="container mx-auto px-4">
-                    <div className="text-center mb-20">
-                        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Our <span className="text-primary">Peer Review</span> Process</h2>
-                        <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-                            We follow a systematic, multi-step process to ensure that every published article is credible, original, and scientifically sound.
-                        </p>
-                    </div>
-
-                    <div className="relative max-w-3xl mx-auto">
-                        {/* The vertical line */}
-                        <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2" aria-hidden="true"></div>
-
-                        <div className="space-y-16">
-                            {reviewSteps.map((step, index) => (<div key={index} className="relative flex items-center justify-center">
-                                    <div className={`flex w-full items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-                                        <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
-                                            <div className={`bg-secondary/30 p-6 rounded-lg shadow-lg border border-primary/10 transform transition-transform duration-300 hover:scale-105 hover:shadow-xl ${index % 2 === 0 ? 'text-left' : 'text-right'}`}>
-                                                <h3 className="font-bold text-lg text-primary mb-2">{step.title}</h3>
-                                                <p className="text-muted-foreground">{step.description}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="absolute left-1/2 -translate-x-1/2 bg-background p-1 rounded-full border-2 border-primary/20">
-                                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                                            <step.icon className="w-8 h-8 text-primary"/>
-                                        </div>
-                                    </div>
-                                </div>))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>);
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </div>
+  );
 }

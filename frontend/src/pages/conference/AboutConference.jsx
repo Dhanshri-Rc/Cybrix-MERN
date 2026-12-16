@@ -8,6 +8,7 @@ import {
   Globe,
   ArrowRight,
   CalendarCheck,
+  CheckCircle2 ,
 } from "lucide-react";
 
 import Link from "@/compat/link";
@@ -114,136 +115,234 @@ export default function AboutConferencePage() {
 
       {/* HERO SECTION */}
 
-      <section
-        data-hero
-        className="relative flex min-h-[340px] w-full items-center justify-center overflow-hidden bg-[#10343A] py-20 text-center text-white md:min-h-[420px] md:py-24"
+   <section
+  data-hero
+  className="group relative flex min-h-[340px] w-full items-center justify-center overflow-hidden  py-20 text-center text-white md:min-h-[420px] md:py-24"
+>
+
+  {/* Background Image with Smooth Hover Effect */}
+
+  <div className="absolute inset-0 overflow-hidden">
+
+    <Image
+      src="/conference-hero.jpg"
+      alt="Conference audience"
+      fill
+      className="conference-hero-image object-cover object-center transition-transform duration-1000 ease-in-out motion-safe:group-hover:scale-105"
+    />
+
+  </div>
+
+
+  {/* Hero Overlay */}
+
+  <div className="pointer-events-none absolute inset-0 bg-[#092F35]/60" />
+
+
+  {/* Hero Content */}
+
+  <div className="container relative z-10 mx-auto px-5 md:px-6">
+
+    <div className="conference-hero-content mx-auto max-w-4xl">
+
+      <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#5EEAD4] md:text-sm">
+
+        <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+        Connect · Collaborate · Innovate
+
+        <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+      </span>
+
+
+      <h1 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl lg:text-6xl">
+
+        About Cybrix Conferences
+
+      </h1>
+
+
+      <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-white/90 md:text-lg">
+
+        Advancing knowledge and fostering innovation by
+        connecting the brightest minds from around the globe.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+     {/* OUR MISSION SECTION */}
+
+<section className="w-full bg-background py-8 md:py-10">
+
+  <div className="container mx-auto max-w-6xl px-5 md:px-6">
+
+    <div className="grid items-stretch gap-7 md:grid-cols-2 lg:gap-10">
+
+      {/* LEFT SIDE MISSION IMAGE */}
+
+      <div
+        data-reveal
+        className="group relative min-h-[260px] w-full sm:min-h-[300px]"
       >
 
-        <Image
-          src="/photo-1540575467063-178a50c2df87.jpg"
-          alt="Conference audience"
-          fill
-          className="conference-hero-image object-cover"
-        />
+        {/* Background Decoration */}
 
-        {/* Hero Overlay */}
+        <div className="absolute -bottom-2 -left-2 hidden h-28 w-28 rounded-xl bg-[#D1F2E8] md:block" />
 
-        <div className="absolute inset-0 bg-[#092F35]/80" />
 
-        <div className="container relative z-10 mx-auto px-5 md:px-6">
+        {/* Main Image */}
 
-          <div className="conference-hero-content mx-auto max-w-4xl">
+        <div className="absolute inset-0 overflow-hidden rounded-xl shadow-md">
 
-            <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#5EEAD4] md:text-sm">
+          <Image
+            src="/conference-image.jpg"
+            alt="Academic conference and research collaboration"
+            fill
+            className="object-cover object-center transition-transform duration-700 ease-in-out motion-safe:group-hover:scale-105"
+          />
 
-              <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+          {/* Image Overlay */}
 
-              Connect · Collaborate · Innovate
-
-              <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
-
-            </span>
-
-            <h1 className="mt-5 text-3xl font-bold  sm:text-4xl md:text-5xl lg:text-6xl">
-
-              About Cybrix Conferences
-
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-white/90 md:text-lg">
-
-              Advancing knowledge and fostering innovation by
-              connecting the brightest minds from around the globe.
-
-            </p>
-
-          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10343A]/20 to-transparent" />
 
         </div>
 
-      </section>
+      </div>
 
 
-      {/* OUR MISSION SECTION */}
+      {/* RIGHT SIDE MISSION CONTENT */}
 
-      <section className="w-full bg-background py-14 md:py-20">
+      <div
+        data-reveal
+        className="flex min-w-0 flex-col justify-center text-center md:text-left"
+      >
 
-        <div className="container mx-auto px-5 md:px-6">
+        {/* Small Heading */}
 
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="flex items-center justify-center gap-2 md:justify-start">
 
-            {/* Mission Image */}
+          <span className="h-[2px] w-6 shrink-0 bg-[#0F766E]" />
+
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+
+            Our Mission
+
+          </span>
+
+        </div>
+
+
+        {/* Main Heading */}
+
+        <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-[#10343A] lg:text-3xl">
+
+          Our Mission in{" "}
+
+          <span className="text-[#0F766E]">
+
+            Conferencing
+
+          </span>
+
+        </h2>
+
+
+        {/* Divider */}
+
+        <div className="mx-auto mt-3 h-[3px] w-10 rounded-full bg-[#0F766E] md:mx-0" />
+
+
+        {/* Description */}
+
+        <p className="mt-4 text-sm leading-7 text-muted-foreground">
+
+          At Cybrix, our mission is to provide a premier
+          platform for researchers, academics, and industry
+          professionals to present and discuss the most
+          recent innovations, trends, and concerns in
+          various fields of engineering and technology.
+
+        </p>
+
+
+        {/* Additional Description */}
+
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">
+
+          We aim to create meaningful opportunities for knowledge
+          exchange, interdisciplinary collaboration, and professional
+          networking, connecting innovative minds to shape the
+          future of research and technology.
+
+        </p>
+
+
+        {/* CONFERENCE HIGHLIGHTS */}
+
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+
+          {[
+            "Global Research Networking",
+            "Knowledge Exchange",
+            "Academic Collaboration",
+            "Innovation & Technology",
+          ].map((item) => (
 
             <div
-              data-reveal
-              className="group relative"
+              key={item}
+              className="group/item flex items-center gap-2.5 rounded-lg border border-[#DCEAE7] bg-[#F2F8F7] px-3 py-2.5 text-left transition-all duration-300 hover:border-[#0F766E]/40 hover:bg-[#E5F4F1]"
             >
 
-              <div className="relative h-[280px] overflow-hidden rounded-2xl shadow-lg sm:h-[350px] md:h-[400px]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#D1F2E8] text-[#0F766E] transition-colors duration-300 group-hover/item:bg-[#0F766E] group-hover/item:text-white">
 
-                <Image
-                  src="/photo-1540575467063-178a50c2df87.jpg"
-                  alt="Academic conference and research collaboration"
-                  fill
-                  className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#10343A]/40 to-transparent" />
+                <CheckCircle2 className="h-4 w-4" />
 
               </div>
 
-              <div className="absolute -bottom-3 -right-3 -z-10 hidden h-36 w-36 rounded-2xl bg-primary/10 md:block" />
+              <span className="text-xs font-semibold leading-5 text-[#10343A]">
 
-            </div>
-
-
-            {/* Mission Content */}
-
-            <div data-reveal style={{ transitionDelay: "120ms" }}>
-
-              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
-
-                Our Mission
+                {item}
 
               </span>
 
-              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
-
-                Our Mission in Conferencing
-
-              </h2>
-
-              <div className="mb-6 mt-4 h-1 w-14 rounded-full bg-[#0F766E]" />
-
-              <p className="text-base leading-8 text-muted-foreground md:text-lg">
-
-                At Cybrix, our mission is to provide a premier
-                platform for researchers, academics, and industry
-                professionals to present and discuss the most
-                recent innovations, trends, and concerns in
-                various fields of engineering and technology.
-
-              </p>
-
-              <Link
-                href="/conference/plan-conference"
-                className="group mt-7 inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#115E59] hover:shadow-lg"
-              >
-
-                Plan a Conference
-
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-
-              </Link>
-
             </div>
 
-          </div>
+          ))}
 
         </div>
 
-      </section>
 
+        {/* Plan a Conference Button */}
+
+        <div className="mt-5 flex justify-center md:justify-start">
+
+          <Link
+            href="/conference/plan-conference"
+            className="group/btn inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 ease-in-out motion-safe:hover:-translate-y-1 hover:bg-[#115E59] hover:shadow-md"
+          >
+
+            Plan a Conference
+
+            <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 motion-safe:group-hover/btn:translate-x-1" />
+
+          </Link>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* CORE PRINCIPLES SECTION */}
 

@@ -181,22 +181,37 @@ export default function InternshipPage() {
 
 <section
   data-hero
-  className="relative flex min-h-[340px] w-full items-center
+  className="group/hero relative flex min-h-[340px] w-full items-center
   justify-center overflow-hidden bg-[#10343A]
   py-20 text-center text-white md:min-h-[420px] md:py-24"
 >
 
-  {/* Background Image */}
+  {/* Background Image with Smooth Hover Effect */}
 
-  <div className="absolute inset-0
-    bg-[url('/internship-hero.jpg')]
-    bg-cover bg-center bg-no-repeat
-    internship-hero-image"
-  />
+  <div className="absolute inset-0 overflow-hidden">
+
+    <div
+      className="absolute inset-0 transition-transform
+      duration-700 ease-in-out
+      motion-safe:group-hover/hero:scale-105"
+    >
+
+      <div
+        className="absolute inset-0
+        bg-[url('/internship-hero.jpg')]
+        bg-cover bg-center bg-no-repeat
+        internship-hero-image"
+      />
+
+    </div>
+
+  </div>
+
 
   {/* Hero Overlay */}
 
-  <div className="absolute inset-0 bg-[#092F35]/65" />
+  <div className="pointer-events-none absolute inset-0 bg-[#092F35]/60" />
+
 
   {/* Hero Content */}
 
@@ -216,12 +231,14 @@ export default function InternshipPage() {
 
       </span>
 
+
       <h1 className="mt-5 text-3xl font-bold text-white
         sm:text-4xl md:text-5xl lg:text-6xl">
 
         Internship Opportunities
 
       </h1>
+
 
       <p className="mx-auto mt-5 max-w-3xl text-base
         leading-relaxed text-white/90 md:text-lg">
@@ -230,6 +247,9 @@ export default function InternshipPage() {
         publishing and research.
 
       </p>
+
+
+      {/* Explore Internships Button */}
 
       <button
         type="button"
@@ -244,17 +264,18 @@ export default function InternshipPage() {
                 : "smooth",
             })
         }
-        className="group mt-7 inline-flex items-center
+        className="group/btn mt-7 inline-flex items-center
         justify-center gap-3 rounded-lg bg-[#5EEAD4]
         px-7 py-3 text-sm font-semibold text-[#10343A]
-        transition-all duration-300 hover:-translate-y-1
+        transition-all duration-300 motion-safe:hover:-translate-y-1
         hover:bg-[#99F6E4] hover:shadow-lg"
       >
 
         Explore Internships
 
-        <ArrowDown className="h-4 w-4 transition-transform
-          duration-300 group-hover:translate-y-1"
+        <ArrowDown
+          className="h-4 w-4 transition-transform duration-300
+          motion-safe:group-hover/btn:translate-y-1"
         />
 
       </button>

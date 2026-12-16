@@ -120,7 +120,7 @@ export default function EB1ConsultancyPage() {
         <div className="absolute inset-0 overflow-hidden">
 
           <img
-            src="/photo-1556761175-5973dc0f32e7.jpg"
+            src="/EB‑1 Visa Consultation Desk.png"
             alt="Professional visa consultancy and business meeting"
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out motion-safe:group-hover:scale-105"
@@ -131,7 +131,7 @@ export default function EB1ConsultancyPage() {
 
         {/* Hero Overlay */}
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#092F35]/85 via-[#092F35]/70 to-[#092F35]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#092F35]/85 via-[#092F35]/70 to-[#092F35]/60" />
 
 
         {/* Hero Content */}
@@ -195,7 +195,7 @@ export default function EB1ConsultancyPage() {
         <div className="relative h-[240px] w-full overflow-hidden rounded-xl shadow-md sm:h-[280px] md:h-[320px]">
 
           <Image
-            src="/photo-1600880292203-757bb62b4baf.jpg"
+            src="/EB-1 Visa Consultation Office Meeting-2.png"
             alt="Professional EB-1 visa consultancy"
             fill
             className="object-cover object-center transition-transform duration-700 ease-in-out motion-safe:group-hover:scale-105"

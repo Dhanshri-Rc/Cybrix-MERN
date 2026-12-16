@@ -1,185 +1,219 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, } from "@/components/ui/card";
-import { useEffect, useState, useCallback, useMemo } from "react";
-import { getConferences } from "@/services/conferenceService";
-import { useToast } from "@/hooks/use-toast";
-import { Skeleton } from "@/components/ui/skeleton";
+import React, { useEffect, useState } from "react";
+import { ArrowRight, Calendar, MapPin, Search } from "lucide-react";
 import Image from "@/compat/image";
 import Link from "@/compat/link";
-import { Calendar, MapPin, Eye } from "lucide-react";
-import { getCurrentDateInIndia } from "@/lib/utils";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, } from "@/components/ui/carousel";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getConferences } from "@/services/conferenceService";
 import ConferenceSidebarForm from "@/components/forms/conference-sidebar-form";
-const months = [
-    { name: "January", value: 0 }, { name: "February", value: 1 }, { name: "March", value: 2 },
-    { name: "April", value: 3 }, { name: "May", value: 4 }, { name: "June", value: 5 },
-    { name: "July", value: 6 }, { name: "August", value: 7 }, { name: "September", value: 8 },
-    { name: "October", value: 9 }, { name: "November", value: 10 }, { name: "December", value: 11 }
+import {
+  Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
+} from "@/components/ui/carousel";
+import upcomingHero from "../../../public/upcoming-conferences-hero.png";
+const publishers = [
+  "Nova Science Publishers", "Elsevier", "Frontiers", "Springer",
+  "Taylor & Francis", "IEEE", "Emerald Publishing", "IOP Publishing",
 ];
+const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" });
+const control = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium enabled:hover:border-teal-600 disabled:opacity-40 focus-visible:outline-teal-700";
+
 export default function UpcomingConferencesPage() {
-    const [allConferences, setAllConferences] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const { toast } = useToast();
-    const [currentDate, setCurrentDate] = useState(null);
-    // Pagination state
-    const [currentPage, setCurrentPage] = useState(1);
-    const [rowsPerPage, setRowsPerPage] = useState(5);
-    useEffect(() => {
-        setCurrentDate(getCurrentDateInIndia());
-    }, []);
-    const fetchConferences = useCallback(async () => {
-        setIsLoading(true);
-        try {
-            const data = await getConferences();
-            setAllConferences(data);
+  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(5);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const data = await getConferences();
+        const today = day.format(new Date());
+        const upcoming = data.filter(event => {
+          if (!event?.dateObject) return false;
+          const date = new Date(event.dateObject);
+          return Number.isFinite(date.getTime()) && day.format(date) >= today;
+        }).sort((a, b) => new Date(a.dateObject) - new Date(b.dateObject));
+        if (active) {
+          setEvents(upcoming);
+          setStatus("ready");
         }
-        catch (error) {
-            console.error("Error fetching conferences:", error);
-            toast({
-                title: "Error",
-                description: "Could not fetch conferences.",
-                variant: "destructive",
-            });
-        }
-        finally {
-            setIsLoading(false);
-        }
-    }, [toast]);
-    useEffect(() => {
-        fetchConferences();
-    }, [fetchConferences]);
-    const { upcomingConferences } = useMemo(() => {
-        if (!currentDate)
-            return { upcomingConferences: [] };
-        const upcoming = allConferences
-            .filter(conf => conf.dateObject && conf.dateObject.getTime() >= currentDate.getTime())
-            .sort((a, b) => a.dateObject.getTime() - b.dateObject.getTime());
-        return {
-            upcomingConferences: upcoming,
-        };
-    }, [allConferences, currentDate]);
-    const totalPages = Math.ceil(upcomingConferences.length / rowsPerPage);
-    const paginatedConferences = upcomingConferences.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
-    return (<div className="bg-secondary/30">
-        
-         <section className="relative w-full py-16 md:py-20 bg-gray-800 text-white overflow-hidden">
-            <Image src="/photo-1540575467063-178a50c2df87.jpg" alt="Conference background" fill className="object-cover opacity-20" data-ai-hint="conference audience"/>
-            <div className="relative z-10 container mx-auto px-4">
-                <h2 className="text-3xl font-bold tracking-tight text-center mb-10">
-                    Upcoming International <span className="text-amber-400">Conference 2025</span>
+      } catch (error) {
+        console.error("Could not load conferences", error);
+        if (active) setStatus("error");
+      }
+    }
+    load();
+    return () => { active = false; };
+  }, [attempt]);
+
+  function filter(value) {
+    setSearch(value);
+    setPage(1);
+  }
+  const results = events.filter(e =>
+    [e.title, e.shortTitle, e.location].join(" ").toLowerCase().includes(search.trim().toLowerCase())
+  );
+  const pages = Math.ceil(results.length / size);
+  const start = (page - 1) * size;
+
+  return (
+    <div className="bg-white text-[#0E353B]">
+      <section className="relative isolate grid min-h-[310px] place-items-center overflow-hidden bg-[#0E353B] px-5 py-16 text-center md:min-h-[370px]">
+        <Image src={upcomingHero} priority fill alt="" className="-z-20 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#062B30]/70" />
+        <div>
+          <h1 className="text-balance text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Upcoming <span className="text-[#98F0D5]">Conferences</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-white sm:text-[17px]">
+            Find international conferences in your field and explore dates, locations and event details.
+          </p>
+        </div>
+      </section>
+
+      {events.length > 0 && (
+        <section aria-labelledby="coming-next" className="border-b border-[#DEECE8] bg-[#F3F9F7]">
+          <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-10">
+            <Carousel opts={{ align: "start" }} aria-label="Upcoming conferences">
+              <div className="relative mb-4 flex min-h-10 items-center justify-between gap-3">
+                <h2 id="coming-next" className="flex items-center gap-3 text-xl font-bold tracking-tight sm:text-2xl">
+                  <span aria-hidden="true" className="h-6 w-1 rounded-full bg-[#087568]" />
+                  Coming up next
                 </h2>
-                {isLoading ? (<div className="flex justify-center"><Skeleton className="h-64 w-full max-w-4xl"/></div>) : upcomingConferences.length > 0 && (<Carousel opts={{ align: "start", loop: true }} className="w-full max-w-5xl mx-auto">
-                        <CarouselContent className="-ml-4">
-                            {upcomingConferences.slice(0, 6).map((conference) => (<CarouselItem key={conference.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                                    <div className="p-1 h-full">
-                                        <Card className="flex flex-col h-full bg-white text-black text-center p-6 shadow-lg transform transition-all hover:-translate-y-2">
-                                            <div className="flex-grow space-y-3">
-                                                <Image src={conference.imageSrc || 'https://placehold.co/100x100.png'} alt={conference.shortTitle} width={100} height={100} className="w-24 h-24 object-contain mx-auto" data-ai-hint="logo brand"/>
-                                                <h4 className="font-semibold text-sm line-clamp-3">{conference.title}</h4>
-                                            </div>
-                                            <div className="mt-4 pt-4 border-t border-gray-200 text-sm space-y-2 text-muted-foreground">
-                                                <p className="flex items-center justify-center gap-2"><Calendar className="h-4 w-4 text-primary"/><span>{conference.date}</span></p>
-                                                <p className="flex items-center justify-center gap-2"><MapPin className="h-4 w-4 text-primary"/><span>{conference.location}</span></p>
-                                            </div>
-                                        </Card>
-                                    </div>
-                                </CarouselItem>))}
-                        </CarouselContent>
-                        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 bg-white/80 text-black hover:bg-white"/>
-                        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 bg-white/80 text-black hover:bg-white"/>
-                    </Carousel>)}
+                {events.length > 1 && (
+                  <div className="relative h-10 w-[88px] shrink-0">
+                    <CarouselPrevious className="left-0 h-10 w-10 border-teal-200 bg-white text-teal-800 hover:bg-teal-700 hover:text-white" />
+                    <CarouselNext className="right-0 h-10 w-10 border-teal-200 bg-white text-teal-800 hover:bg-teal-700 hover:text-white" />
+                  </div>
+                )}
+              </div>
+              <CarouselContent>
+                {events.slice(0, 6).map(e => {
+                  const [year, month, date] = day.format(new Date(e.dateObject)).split("-");
+                  const monthName = new Date(Date.UTC(+year, +month - 1, 1))
+                    .toLocaleString("en", { month: "short", timeZone: "UTC" });
+                  return (
+                    <CarouselItem key={e.id} className="basis-full">
+                      <Link
+                        href={`/conference/${e.id}`}
+                        className="group grid h-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-5 rounded-2xl border border-[#D4E7E2] bg-white p-5 transition-colors hover:border-teal-500 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 sm:gap-x-7 sm:p-7 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-9"
+                      >
+                        <div aria-hidden="true" className="w-16 self-start overflow-hidden rounded-xl bg-[#E5F6F0] text-center sm:w-24 sm:self-center">
+                          <div className="bg-[#087568] py-1.5 text-xs font-bold uppercase tracking-widest text-white sm:text-sm">{monthName}</div>
+                          <div className="py-2 text-3xl font-bold leading-none tabular-nums sm:py-3 sm:text-4xl">{date}</div>
+                        </div>
+                        <div className="min-w-0 [overflow-wrap:anywhere] sm:border-l sm:border-[#DCEAE5] sm:pl-7">
+                          <h3 className="max-w-3xl text-base font-bold leading-snug tracking-tight transition-colors group-hover:text-[#087568] sm:text-xl lg:text-2xl">
+                            {e.title}
+                          </h3>
+                          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+                            <span className="flex items-center gap-2">
+                              <Calendar size={16} aria-hidden="true" className="shrink-0 text-[#087568]" />
+                              {e.date || day.format(new Date(e.dateObject))}
+                            </span>
+                            <span className="flex items-center gap-2">
+                              <MapPin size={16} aria-hidden="true" className="shrink-0 text-[#087568]" />
+                              {e.location || "Location to be announced"}
+                            </span>
+                          </div>
+                        </div>
+                        <span className="col-span-2 inline-flex w-fit items-center gap-3 justify-self-start rounded-lg bg-[#087568] px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-[#0E353B] sm:col-span-1 sm:col-start-2 sm:ml-7 lg:col-start-3 lg:ml-0">
+                          View details
+                          <ArrowRight size={17} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                        </span>
+                      </Link>
+                    </CarouselItem>
+                  );
+                })}
+              </CarouselContent>
+            </Carousel>
+          </div>
+        </section>
+      )}
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-16">
+        <section id="schedule" className="min-w-0 scroll-mt-32">
+          <h2 className="text-3xl font-bold tracking-tight">Conference calendar</h2>
+          <label className="relative mt-6 block">
+            <Search size={19} aria-hidden="true" className="absolute left-4 top-4 text-teal-700" />
+            <input type="search" placeholder="Search by title or location" aria-label="Search by title or location"
+              value={search} onChange={e => filter(e.target.value)}
+              className="h-[52px] w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100" />
+          </label>
+
+          {status === "loading" ? (
+            <div role="status" className="mt-6 space-y-4">
+              <span className="sr-only">Loading conferences</span>
+              {[1,2,3].map(i => <div key={i} className="h-32 rounded-xl bg-slate-100 motion-safe:animate-pulse" />)}
             </div>
+          ) : status === "error" ? (
+            <div role="alert" className="py-10 text-center">
+              <p className="mb-4">We couldn’t load the conference calendar.</p>
+              <button className={control} onClick={() => { setStatus("loading"); setAttempt(n => n + 1); }}>Try again</button>
+            </div>
+          ) : results.length === 0 ? (
+            <div role="status" className="py-12 text-center">
+              {events.length ? <><p>No conferences match your search.</p>
+                <button onClick={() => filter("")} className="mt-3 font-semibold text-teal-700 underline">Clear search</button></>
+                : "No upcoming conferences are listed yet. Please check back later."}
+            </div>
+          ) : (
+            <>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+                <span role="status">Showing {start + 1}–{Math.min(start + size, results.length)} of {results.length}</span>
+                <label>Per page
+                  <select className={control + " ml-2"} value={size} onChange={e => { setSize(Number(e.target.value)); setPage(1); }}>
+                    {[5,10,20,30].map(n => <option key={n}>{n}</option>)}
+                  </select>
+                </label>
+              </div>
+              <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+                {results.slice(start, start + size).map(e => (
+                  <li key={e.id}>
+                    <Link href={`/conference/${e.id}`} className="group flex items-start gap-3 py-6 transition-colors hover:bg-[#F7FBFA] focus-visible:outline-teal-700 sm:items-center sm:gap-6">
+                      <Image src={e.imageSrc || "/image-unavailable.svg"} alt="" className="h-14 w-14 shrink-0 rounded-lg border border-slate-100 bg-white object-contain p-1 sm:h-24 sm:w-24" />
+                      <div className="min-w-0 [overflow-wrap:anywhere]">
+                        <h3 className="font-bold leading-6 group-hover:text-[#087568] sm:text-lg">{e.title}</h3>
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
+                          <span className="flex items-center gap-2"><Calendar size={16} aria-hidden="true" className="shrink-0 text-teal-700" />{e.date}</span>
+                          <span className="flex items-center gap-2"><MapPin size={16} aria-hidden="true" className="shrink-0 text-teal-700" />{e.location || "Location to be announced"}</span>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#087568]">View details <ArrowRight size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" /></span>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {pages > 1 && (
+                <nav aria-label="Conference pages" className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <button className={control} disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>
+                  Page {page} of {pages}
+                  <button className={control} disabled={page === pages} onClick={() => setPage(page + 1)}>Next</button>
+                </nav>
+              )}
+            </>
+          )}
         </section>
 
-        <div className="container mx-auto px-4 py-12 md:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Main Content */}
-                <div className="lg:col-span-8">
-                    <section>
-                        <div className="space-y-6">
-                            {isLoading ? ([...Array(5)].map((_, i) => (<Card key={i} className="p-4"><Skeleton className="h-24 w-full"/></Card>))) : paginatedConferences.length > 0 ? (paginatedConferences.map(conference => (<Card key={conference.id} className="overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                                        <div className="p-4 flex flex-col md:flex-row items-center gap-4">
-                                            <Image src={conference.imageSrc || 'https://placehold.co/120x120.png'} alt={conference.shortTitle} width={120} height={120} className="w-28 h-28 object-contain" data-ai-hint="logo brand"/>
-                                            <div className="text-center md:text-left flex-1 space-y-2">
-                                                <h4 className="font-bold text-base hover:text-primary"><Link href={`/conference/${conference.id}`}>{conference.title}</Link></h4>
-                                                <p className="text-sm text-primary font-semibold flex items-center justify-center md:justify-start gap-2"><Calendar className="h-4 w-4"/>{conference.date}</p>
-                                            </div>
-                                            <div className="text-center md:text-right space-y-2">
-                                                 <p className="text-sm font-bold flex items-center justify-center md:justify-end gap-2 text-primary hover:underline"><MapPin className="h-4 w-4"/> {conference.location}</p>
-                                                 <Link href={`/conference/${conference.id}`} className="text-sm text-muted-foreground hover:text-primary flex items-center justify-center md:justify-end gap-1">
-                                                    <Eye className="h-4 w-4"/> View Details
-                                                 </Link>
-                                            </div>
-                                        </div>
-                                    </Card>))) : (<div className="text-center py-16">
-                                    <p className="text-muted-foreground">
-                                        No upcoming conferences found. Please check back later.
-                                    </p>
-                                </div>)}
-                        </div>
-                         {upcomingConferences.length > 0 && (<div className="flex items-center justify-between mt-8">
-                                <div className="text-sm text-muted-foreground">
-                                    Showing {paginatedConferences.length} of {upcomingConferences.length} conferences.
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="flex items-center gap-2">
-                                        <p className="text-sm font-medium">Rows per page</p>
-                                        <Select value={`${rowsPerPage}`} onValueChange={(value) => {
-                setRowsPerPage(Number(value));
-                setCurrentPage(1);
-            }}>
-                                            <SelectTrigger className="h-8 w-[70px]">
-                                                <SelectValue placeholder={`${rowsPerPage}`}/>
-                                            </SelectTrigger>
-                                            <SelectContent side="top">
-                                                {[5, 10, 20, 30].map((pageSize) => (<SelectItem key={pageSize} value={`${pageSize}`}>
-                                                        {pageSize}
-                                                    </SelectItem>))}
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
-                                    <div className="text-sm font-medium">
-                                        Page {currentPage} of {totalPages}
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Button variant="outline" size="sm" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1}>
-                                            Previous
-                                        </Button>
-                                        <Button variant="outline" size="sm" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages}>
-                                            Next
-                                        </Button>
-                                    </div>
-                                </div>
-                            </div>)}
-                    </section>
-                </div>
-                {/* Sidebar */}
-                <aside className="lg:col-span-4 space-y-6">
-                     <Card>
-                        <CardHeader className="text-center bg-muted/50">
-                            <CardTitle>Indexed By</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-4">
-                             <div className="grid grid-cols-2 gap-4">
-                                 <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (1).png" width={120} height={50} alt="DOAJ" data-ai-hint="logo brand" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (2).png" width={120} height={50} alt="Scopus" data-ai-hint="logo company" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (3).png" width={120} height={50} alt="EBSCO" data-ai-hint="logo tech" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (4).png" width={120} height={50} alt="Crossref" data-ai-hint="logo business" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (5).png" width={120} height={50} alt="DOAJ" data-ai-hint="logo brand" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (6).png" width={120} height={50} alt="Scopus" data-ai-hint="logo company" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (7).png" width={120} height={50} alt="EBSCO" data-ai-hint="logo tech" className="object-contain"/></div>
-                                                         <div className="p-2 border rounded-md flex items-center justify-center"><Image src="/photo (8).png" width={120} height={50} alt="Crossref" data-ai-hint="logo business" className="object-contain"/></div>
-                                                     </div>
-                        </CardContent>
-                    </Card>
-                    <Card className="bg-red-600 text-white text-center p-6">
-                        <h3 className="text-xl font-bold">Life Science Conferences</h3>
-                        <Button variant="outline" className="mt-4 bg-white text-red-600 hover:bg-white/90">Visit Now</Button>
-                    </Card>
-                    <ConferenceSidebarForm />
-                </aside>
+        <aside className="min-w-0 space-y-6">
+          <div className="rounded-2xl border border-[#DCEAE6] p-5">
+            <h2 className="mb-4 text-xl font-bold">Academic publishers</h2>
+            <div className="grid grid-cols-2 gap-3">
+              {publishers.map((name, i) => (
+                <Image key={name} src={`/photo (${i + 1}).png`} alt={name} className="h-16 w-full rounded-lg border border-slate-100 object-contain p-2" />
+              ))}
             </div>
-        </div>
-    </div>);
+          </div>
+          <div className="rounded-2xl bg-[#0E353B] p-6 text-white">
+            <h2 className="text-xl font-bold">Life Science Conferences</h2>
+            <a href="#schedule" onClick={() => filter("life science")} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#98F0D5] hover:underline">
+              Search the calendar <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <ConferenceSidebarForm />
+        </aside>
+      </div>
+    </div>
+  );
 }

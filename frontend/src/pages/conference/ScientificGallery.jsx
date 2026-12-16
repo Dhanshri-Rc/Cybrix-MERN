@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, Pause, Play, X } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import Image from "@/compat/image";
+import hero from "../../../public/scientific-hero.png";    
 
 const items = [
   { title: "Quantum Entanglement", author: "Dr. Evelyn Reed", art: "quantum" },
@@ -119,10 +120,43 @@ export default function ScientificGalleryPage() {
 
   return (
     <div className="bg-white text-[#0E353B]">
-      <header className="bg-[#EFF8F5] px-5 py-10 text-center sm:py-14">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Scientific <span className="text-[#087568]">Gallery</span></h1>
-        <p className="mx-auto mt-4 max-w-xl leading-7 text-slate-600">Explore research topics and scenes from academic conferences.</p>
-      </header>
+      {/* Scientific Gallery Hero Section */}
+
+<section className="relative flex min-h-[340px] w-full items-center justify-center overflow-hidden bg-[#10343A] px-5 py-16 text-center md:min-h-[400px] md:py-20">
+
+  {/* Background Image */}
+
+  <Image
+    src={hero}
+    alt="Scientific research and academic conference exhibition"
+    fill
+    priority
+    className="object-cover object-[65%_center] md:object-center"
+  />
+
+  {/* Background Overlay */}
+
+  <div className="absolute inset-0 bg-[#092F35]/50 md:bg-[#092F35]/40" />
+
+  {/* Hero Content */}
+
+  <div className="relative z-10 mx-auto w-full max-w-4xl">
+
+    <h1 className="text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-md sm:text-4xl lg:text-5xl">
+      Scientific{" "}
+      <span className="text-[#86E8CC]">
+        Gallery
+      </span>
+    </h1>
+
+    <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/95 drop-shadow-sm md:text-lg">
+      A visual journey through groundbreaking research, scientific
+      discoveries and memorable moments from our academic conferences.
+    </p>
+
+  </div>
+
+</section>
       <section aria-label="Featured gallery" className="mx-auto max-w-6xl px-5 py-9 sm:px-8 lg:py-14">
         <div className="grid overflow-hidden rounded-2xl border border-[#DCEBE7] lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="relative grid min-w-0 items-center bg-[#062634]">

@@ -122,7 +122,7 @@ export default function PastWebinarsPage() {
 
         <div className="relative z-10 mx-auto max-w-4xl">
 
-          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Past{" "}
             <span className="text-[#86E8CC]">
               Webinars

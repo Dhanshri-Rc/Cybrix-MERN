@@ -1,86 +1,417 @@
 "use client";
-import * as React from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
+
+import React, { useState } from "react";
+
+import {
+  Play,
+  Search,
+  VideoOff,
+} from "lucide-react";
+
 import Image from "@/compat/image";
-const galleryItems = [
-    { src: "/scientific-gallery.png", alt: "Event Photo 1", title: "Keynote Address", author: "Conference 2023", hint: "conference presentation" },
-    { src: "/scientific-gallery.png", alt: "Event Photo 2", title: "Networking Session", author: "Symposium 2024", hint: "team collaboration" },
-    { src: "/scientific-gallery.png", alt: "Event Photo 3", title: "Poster Session", author: "Innovation Summit 2024", hint: "poster session" },
-    { src: "/scientific-gallery.png", alt: "Event Photo 4", title: "Panel Discussion", author: "Tech Conference 2024", hint: "panel discussion" },
-    { src: "/scientific-gallery.png", alt: "Event Photo 5", title: "Award Ceremony", author: "Annual Gala 2023", hint: "awards ceremony" },
-    { src: "/scientific-gallery.png", alt: "Event Photo 6", title: "Workshop Activity", author: "Skills Workshop 2024", hint: "team working" },
-];
-const moreGalleryItems = [
-    { src: "/scientific-gallery.png", alt: "Gallery Image 1", hint: "conference audience" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 2", hint: "speaker presentation" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 3", hint: "group discussion" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 4", hint: "research poster" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 5", hint: "team collaboration" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 6", hint: "science technology" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 7", hint: "science lab" },
-    { src: "/scientific-gallery.png", alt: "Gallery Image 8", hint: "researcher writing" },
-];
+
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+
+// Conference Video Data
+// Format: Title, Event Name, Thumbnail, Video URL
+
+const sessions = [
+  [
+    "Keynote Address",
+    "Conference 2023",
+    "/photo-1540575467063-178a50c2df87.jpg",
+    "",
+  ],
+  [
+    "Networking Session",
+    "Symposium 2024",
+    "/scientific-gallery.png",
+    "",
+  ],
+  [
+    "Poster Session",
+    "Innovation Summit 2024",
+    "/photo-1552664730-d307ca884978.jpg",
+    "",
+  ],
+  [
+    "Panel Discussion",
+    "Tech Conference 2024",
+    "/photo-1542744173-8e7e53415bb0.jpg",
+    "",
+  ],
+  [
+    "Award Ceremony",
+    "Annual Gala 2023",
+    "/photo-1523580494863-6f3031224c94.jpg",
+    "",
+  ],
+  [
+    "Workshop Activity",
+    "Skills Workshop 2024",
+    "/photo-1519389950473-47ba0277781c.jpg",
+    "",
+  ],
+].map(([title, event, poster, videoUrl]) => ({
+  title,
+  event,
+  poster,
+  videoUrl,
+}));
+
 export default function ConferenceVideosPage() {
-    const plugin = React.useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
-    return (<div className="bg-background">
-      <section className="relative w-full py-20 md:py-32">
-        <Image src="/photo-1523580494863-6f3031224c94.jpg" alt="Conference background" data-ai-hint="conference event" fill className="object-cover"/>
-        <div className="absolute inset-0 bg-black/70"/>
-        <div className="container relative z-10 mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-white">Conference Videos & Galleries</h1>
-            <p className="mt-4 max-w-3xl mx-auto text-white/80 md:text-xl/relaxed">
-              Watch sessions, view photos, and relive the key moments from our premier conferences and events.
-            </p>
-          </div>
-          <Carousel opts={{
-            align: "start",
-            loop: true,
-        }} plugins={[plugin.current]} className="w-full max-w-6xl mx-auto">
-            <CarouselContent className="-ml-8">
-              {galleryItems.map((item, index) => (<CarouselItem key={index} className="pl-8 md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1">
-                    <Card className="overflow-hidden border-2 border-transparent bg-white/10 backdrop-blur-sm">
-                      <CardContent className="p-0 relative aspect-video">
-                        <Image src={item.src} alt={item.alt} fill data-ai-hint={item.hint} className="w-full h-auto object-cover"/>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
-                          <div className="text-white">
-                            <h3 className="text-xl font-bold">{item.title}</h3>
-                            <p className="text-sm opacity-90">{item.author}</p>
-                          </div>
-                        </div>
-                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                          
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CarouselItem>))}
-            </CarouselContent>
-            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 bg-background/80 hover:bg-background"/>
-            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 bg-background/80 hover:bg-background"/>
-          </Carousel>
+
+  const [query, setQuery] = useState("");
+  const [availableOnly, setAvailableOnly] = useState(false);
+  const [active, setActive] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  // Available Video Count
+
+  const count = sessions.filter((s) => s.videoUrl).length;
+
+  // Search and Filter
+
+  const results = sessions.filter(
+    (s) =>
+      (!availableOnly || s.videoUrl) &&
+      [s.title, s.event]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase())
+  );
+
+  return (
+    <div className="bg-white text-[#10343A]">
+
+      {/* =====================================
+                    HERO SECTION
+      ===================================== */}
+
+      <header className="relative grid min-h-[280px] place-items-center overflow-hidden bg-[#10343A] px-5 py-16 text-center text-white md:min-h-[350px]">
+
+        {/* Background Image */}
+
+        <Image
+          src="/photo-1523580494863-6f3031224c94.jpg"
+          alt=""
+          fill
+          priority
+          className="object-cover"
+        />
+
+        {/* Background Overlay */}
+
+        <div className="absolute inset-0 bg-[#062E33]/60" />
+
+        {/* Hero Content */}
+
+        <div className="relative">
+
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+
+            Conference{" "}
+
+            <span className="text-[#98F0D5]">
+              Videos
+            </span>
+
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-xl leading-7 text-white/95 md:text-[17px]">
+
+            Browse keynote talks, panel discussions and
+            workshops from Cybrix conferences.
+
+          </p>
+
         </div>
+
+      </header>
+
+      {/* =====================================
+                VIDEO LIBRARY SECTION
+      ===================================== */}
+
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
+
+        {/* Section Heading */}
+
+        <div className="flex flex-col gap-5 border-b border-slate-200 pb-6 lg:flex-row lg:items-center lg:justify-between">
+
+          <div>
+
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Session archive
+            </h2>
+
+            <p
+              role="status"
+              className="mt-2 text-sm text-slate-600"
+            >
+
+              {count
+                ? `${count} of ${sessions.length} sessions have recordings`
+                : "No recordings have been published yet."}
+
+            </p>
+
+          </div>
+
+          {/* Search and Filters */}
+
+          <div className="flex flex-wrap items-center gap-4">
+
+            {/* Available Video Filter */}
+
+            {count > 0 && (
+
+              <label className="flex items-center gap-2 text-sm font-medium">
+
+                <input
+                  type="checkbox"
+                  checked={availableOnly}
+                  onChange={(e) =>
+                    setAvailableOnly(e.target.checked)
+                  }
+                  className="h-4 w-4 accent-teal-700"
+                />
+
+                Available only
+
+              </label>
+
+            )}
+
+            {/* Search Input */}
+
+            <label className="relative w-full sm:w-80">
+
+              <Search
+                size={18}
+                aria-hidden="true"
+                className="absolute left-4 top-4 text-teal-700"
+              />
+
+              <input
+                type="search"
+                placeholder="Search sessions or events"
+                aria-label="Search sessions or events"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="h-12 w-full rounded-lg border border-slate-300 bg-slate-50 pl-11 pr-3 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100"
+              />
+
+            </label>
+
+          </div>
+
+        </div>
+
+        {/* =====================================
+                   NO SEARCH RESULTS
+        ===================================== */}
+
+        {results.length === 0 && (
+
+          <div
+            role="status"
+            className="py-16 text-center"
+          >
+
+            <p>
+              No sessions match your filters.
+            </p>
+
+            <button
+              onClick={() => {
+                setQuery("");
+                setAvailableOnly(false);
+              }}
+              className="mt-4 font-semibold text-teal-700 underline"
+            >
+
+              Clear filters
+
+            </button>
+
+          </div>
+
+        )}
+
+        {/* =====================================
+                    VIDEO CARDS
+        ===================================== */}
+
+        <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+
+          {results.map((s) => (
+
+            <article
+              key={s.title}
+              className="group relative"
+            >
+
+              {/* Video Thumbnail */}
+
+              <div className="relative aspect-video overflow-hidden rounded-xl bg-teal-50">
+
+                <Image
+                  src={s.poster}
+                  alt=""
+                  fill
+                  className="object-cover"
+                />
+
+                {/* Video Play Icon */}
+
+                {s.videoUrl && (
+
+                  <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-full bg-white text-teal-800 shadow-md motion-safe:transition-transform motion-safe:group-hover:scale-110">
+
+                    <Play
+                      size={20}
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
+
+                  </span>
+
+                )}
+
+              </div>
+
+              {/* Conference Name */}
+
+              <p className="mt-4 text-sm font-medium text-[#087568]">
+
+                {s.event}
+
+              </p>
+
+              {/* Video Title */}
+
+              <h3 className="mt-1 text-xl font-bold tracking-tight">
+
+                {s.title}
+
+              </h3>
+
+              {/* Watch Recording */}
+
+              {s.videoUrl ? (
+
+                <button
+                  aria-label={`Watch ${s.title}`}
+                  onClick={() => {
+                    setFailed(false);
+                    setActive(s);
+                  }}
+                  className="mt-3 text-sm font-semibold text-teal-700 after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:after:ring-2 focus-visible:after:ring-teal-700"
+                >
+
+                  Watch recording
+
+                </button>
+
+              ) : (
+
+                <p className="mt-3 flex items-center gap-2 text-sm text-slate-500">
+
+                  <VideoOff
+                    size={15}
+                    aria-hidden="true"
+                  />
+
+                  Recording unavailable
+
+                </p>
+
+              )}
+
+            </article>
+
+          ))}
+
+        </div>
+
       </section>
 
-      <section className="w-full py-16 md:py-24 overflow-hidden bg-secondary/30">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tighter">More Highlights</h2>
-            <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-              A visual showcase of groundbreaking research and memorable moments from our events.
-            </p>
-          </div>
-        </div>
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-          <div className="flex w-max animate-scroll-x">
-            {[...moreGalleryItems, ...moreGalleryItems].map((item, index) => (<div key={index} className="relative aspect-[4/3] w-80 mx-4 shrink-0 overflow-hidden rounded-lg shadow-lg">
-                <Image src={item.src} alt={item.alt} fill data-ai-hint={item.hint} className="w-full h-full object-cover"/>
-              </div>))}
-          </div>
-        </div>
-      </section>
-    </div>);
+      {/* =====================================
+                  VIDEO PLAYER POPUP
+      ===================================== */}
+
+      <Dialog
+        open={!!active}
+        onOpenChange={(open) => {
+          if (!open) {
+            setActive(null);
+          }
+        }}
+      >
+
+        {active && (
+
+          <DialogContent className="max-h-[90dvh] w-[94vw] overflow-y-auto rounded-xl bg-white p-4 sm:max-w-4xl sm:p-6">
+
+            {/* Video Information */}
+
+            <div className="pr-8">
+
+              <DialogTitle className="text-xl text-[#10343A]">
+
+                {active.title}
+
+              </DialogTitle>
+
+              <DialogDescription className="mt-1">
+
+                {active.event}
+
+              </DialogDescription>
+
+            </div>
+
+            {/* Video Player */}
+
+            {failed ? (
+
+              <p
+                role="alert"
+                className="rounded-lg bg-slate-100 p-6 text-center"
+              >
+
+                This recording could not be loaded.
+
+              </p>
+
+            ) : (
+
+              <video
+                key={active.videoUrl}
+                controls
+                autoPlay
+                playsInline
+                aria-label={active.title}
+                poster={active.poster}
+                src={active.videoUrl}
+                onError={() => setFailed(true)}
+                className="aspect-video max-h-[65dvh] w-full rounded-lg bg-black object-contain"
+              />
+
+            )}
+
+          </DialogContent>
+
+        )}
+
+      </Dialog>
+
+    </div>
+  );
 }

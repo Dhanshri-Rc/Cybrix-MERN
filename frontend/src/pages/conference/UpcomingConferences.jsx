@@ -63,7 +63,7 @@ export default function UpcomingConferencesPage() {
         <Image src={upcomingHero} priority fill alt="" className="-z-20 object-cover" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#062B30]/70" />
         <div>
-          <h1 className="text-balance text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-5xl">
             Upcoming <span className="text-[#98F0D5]">Conferences</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-white sm:text-[17px]">

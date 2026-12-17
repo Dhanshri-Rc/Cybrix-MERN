@@ -145,7 +145,7 @@ export default function AboutPage() {
         (prev) => (prev + 1) % bannerImages.length
       );
 
-    }, 5000);
+    }, 3000);
 
     return () => clearInterval(interval);
 

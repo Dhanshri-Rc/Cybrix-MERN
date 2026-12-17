@@ -231,7 +231,7 @@ export default function ScientificGalleryPage() {
         {/* Hero Content */}
 
         <div className="relative z-10 mx-auto w-full max-w-4xl">
-          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white drop-shadow-md sm:text-3xl lg:text-4xl">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white drop-shadow-md sm:text-4xl lg:text-5xl">
             Scientific <span className="text-[#86E8CC]">Gallery</span>
           </h1>
 

@@ -152,7 +152,7 @@ export default function UpcomingWebinarsPage() {
 
         <div className="relative max-w-2xl text-white">
 
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             Upcoming{" "}
             <span className="text-[#86E8CC]">
               Webinars

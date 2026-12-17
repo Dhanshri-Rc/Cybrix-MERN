@@ -72,7 +72,7 @@ export default function IprServicesPage() {
         <div className="absolute inset-0 overflow-hidden">
 
           <Image
-            src="/Intellectual Property Rights Office Scene.png"
+            src="/photo-1556761175-5973dc0f32e7.jpg"
             alt="IPR Services"
             data-ai-hint="legal documents"
             fill

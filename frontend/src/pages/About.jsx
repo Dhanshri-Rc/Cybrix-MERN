@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import DOMPurify from "dompurify";
+
 import { useAsyncValue } from "@/compat/async";
 import { getPageContent } from "@/services/cmsService";
 
@@ -11,8 +12,12 @@ import {
   Presentation,
   BookOpen,
   GraduationCap,
-  Check,
 } from "lucide-react";
+
+
+// ==========================================
+// PAGE METADATA
+// ==========================================
 
 export const metadata = {
   title: "About Us",
@@ -27,7 +32,13 @@ export const metadata = {
   ],
 };
 
+
+// ==========================================
+// CMS CONTENT
+// ==========================================
+
 async function getAboutContent() {
+
   const result = await getPageContent("about");
 
   if (result.success) {
@@ -35,7 +46,13 @@ async function getAboutContent() {
   }
 
   return "<p>Error loading content. Please try again later.</p>";
+
 }
+
+
+// ==========================================
+// HERO IMAGES
+// ==========================================
 
 const bannerImages = [
   {
@@ -47,6 +64,11 @@ const bannerImages = [
     alt: "Academic Conference",
   },
 ];
+
+
+// ==========================================
+// MISSION AND VISION
+// ==========================================
 
 const principles = [
   {
@@ -62,6 +84,11 @@ const principles = [
       "To be a leading global facilitator of scientific and technological innovation, recognized for our commitment to quality, integrity, and the dissemination of high-impact research that addresses the challenges of today and shapes the world of tomorrow.",
   },
 ];
+
+
+// ==========================================
+// SERVICES DATA
+// ==========================================
 
 const services = [
   {
@@ -93,242 +120,702 @@ const services = [
   },
 ];
 
+
+// ==========================================
+// ABOUT PAGE
+// ==========================================
+
 export default function AboutPage() {
-  const content = useAsyncValue(getAboutContent, "<p>Loading content...</p>");
+
+  const content = useAsyncValue(
+    getAboutContent,
+    "<p>Loading content...</p>"
+  );
 
   const [currentImage, setCurrentImage] = useState(0);
 
+
+  // ORIGINAL HERO CAROUSEL LOGIC
+
   useEffect(() => {
+
     const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % bannerImages.length);
+
+      setCurrentImage(
+        (prev) => (prev + 1) % bannerImages.length
+      );
+
     }, 5000);
 
     return () => clearInterval(interval);
+
   }, []);
 
-  return (
-    <>
-      {/* ================= HERO SECTION ================= */}
 
-      <section className="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden py-14 md:min-h-[360px] lg:min-h-[400px]">
+  return (
+
+    <div className="overflow-hidden bg-white">
+
+
+      {/* =====================================
+                    HERO SECTION
+      ===================================== */}
+
+      <section
+        data-hero
+        className="group/hero relative flex min-h-[340px]
+        w-full items-center justify-center overflow-hidden
+        bg-[#10343A] py-16 text-center text-white
+        md:min-h-[420px] md:py-20"
+      >
+
         {/* Background Images */}
 
-        {bannerImages.map((image, index) => (
-          <img
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            className={`absolute inset-0 h-full w-full object-cover object-[center_35%] transition-opacity duration-1000 ease-in-out ${
-              currentImage === index ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
+        <div className="absolute inset-0 overflow-hidden">
 
-        {/* Gradient Overlay */}
+          {bannerImages.map((image, index) => (
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#E3F6F0]/45 via-[#E3F6F0]/90 to-[#E3F6F0]/45" />
+            <div
+              key={image.src}
+              className={`absolute inset-0 transition-opacity
+                duration-1000 ease-in-out
+                motion-reduce:transition-none
+                ${
+                  currentImage === index
+                    ? "opacity-100"
+                    : "opacity-0"
+                }`}
+            >
 
-        {/* Mobile Overlay */}
+              <img
+                src={image.src}
+                alt={image.alt}
+                aria-hidden="true"
+                fetchPriority={index === 0 ? "high" : "auto"}
+                className="h-full w-full object-cover
+                object-[center_35%]
+                transition-transform duration-1000
+                ease-in-out
+                motion-safe:group-hover/hero:scale-105"
+              />
 
-        <div className="absolute inset-0 bg-[#E3F6F0]/30 md:hidden" />
+            </div>
+
+          ))}
+
+        </div>
+
+
+        {/* Hero Overlay */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0
+          bg-gradient-to-r from-[#092F35]/65
+          via-[#092F35]/60 to-[#092F35]/65"
+        />
+
 
         {/* Hero Content */}
 
-        <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-[#0E353B] sm:text-4xl md:text-5xl">
-            About <span className="text-[#087F70]">Cybrix</span>
-          </h1>
+        <div className="container relative z-10 mx-auto px-5 md:px-6">
 
-          {/* Decorative Line */}
+          <div className="about-hero-content mx-auto max-w-4xl">
 
-          <div className="mx-auto mt-4 h-[3px] w-16 rounded-full bg-[#087F70]" />
 
-          <p className="mx-auto mt-5 max-w-lg text-base font-medium leading-7 text-[#24474A] md:text-lg md:leading-8">
-            Discover our mission to advance knowledge and foster innovation by
-            connecting the brightest minds from around the globe.
-          </p>
+            {/* Small Heading */}
+
+            <span className="inline-flex items-center gap-3
+              text-xs font-semibold uppercase
+              tracking-[0.2em] text-[#5EEAD4] md:text-sm">
+
+              <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+              Connect · Collaborate · Innovate
+
+              <span className="hidden h-px w-8 bg-[#5EEAD4] sm:block" />
+
+            </span>
+
+
+            {/* Main Heading */}
+
+            <h1 className="mt-5 text-3xl font-bold leading-tight
+              tracking-tight !text-white sm:text-4xl
+              md:text-5xl lg:text-6xl">
+
+              About{" "}
+
+              <span className="text-[#86E3CD]">
+
+                Cybrix
+
+              </span>
+
+            </h1>
+
+
+            {/* Description */}
+
+            <p className="mx-auto mt-5 max-w-3xl
+              text-base leading-relaxed text-white/90
+              md:text-lg">
+
+              Discover our mission to advance knowledge
+              and foster innovation by connecting the
+              brightest minds from around the globe.
+
+            </p>
+
+          </div>
+
         </div>
+
       </section>
 
-      {/* Who we are */}
-      <section className="bg-white px-5 py-14 text-[#0E353B] sm:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <div className="relative isolate pb-4 pl-4">
+
+      {/* =====================================
+                    WHO WE ARE
+      ===================================== */}
+
+      <section className="w-full bg-white py-8 md:py-12">
+
+        <div className="container mx-auto max-w-6xl px-5 md:px-6">
+
+          <div className="grid items-stretch gap-7
+            md:grid-cols-2 lg:gap-12">
+
+
+            {/* LEFT SIDE IMAGE */}
+
+            <div className="group relative min-h-[260px]
+              w-full sm:min-h-[300px] md:min-h-0">
+
+
+              {/* Decorative Background */}
+
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-2 -left-2
+                hidden h-28 w-28 rounded-xl
+                bg-[#D1F2E8] md:block"
+              />
+
+
+              {/* Main Image */}
+
+              <div className="absolute inset-0 overflow-hidden
+                rounded-xl shadow-md">
+
+                <img
+                  src="/Collaborative Teamwork Around a Laptop.png"
+                  alt="A team collaborating around a laptop"
+                  loading="lazy"
+                  className="h-full w-full object-cover
+                  object-center transition-transform
+                  duration-700 ease-in-out
+                  motion-safe:group-hover:scale-105"
+                />
+
+                <div className="pointer-events-none absolute
+                  inset-0 bg-gradient-to-t
+                  from-[#10343A]/10 to-transparent"
+                />
+
+              </div>
+
+            </div>
+
+
+            {/* RIGHT SIDE CONTENT */}
+
+            <div className="flex min-w-0 flex-col
+              justify-center text-center md:text-left">
+
+
+              {/* Small Heading */}
+
+              <div className="flex items-center justify-center
+                gap-2 md:justify-start">
+
+                <span className="h-[2px] w-6 bg-[#0F766E]" />
+
+                <span className="text-xs font-semibold uppercase
+                  tracking-wider text-[#0F766E]">
+
+                  About Our Organization
+
+                </span>
+
+              </div>
+
+
+              {/* Main Heading */}
+
+              <h2 className="mt-3 text-2xl font-bold
+                leading-tight tracking-tight text-[#10343A]
+                sm:text-3xl lg:text-4xl">
+
+                Who{" "}
+
+                <span className="text-[#0F766E]">
+
+                  We Are
+
+                </span>
+
+              </h2>
+
+
+              {/* Heading Divider */}
+
+              <div className="mx-auto mt-3 h-[3px] w-10
+                rounded-full bg-[#0F766E] md:mx-0"
+              />
+
+
+              {/* ORIGINAL CMS CONTENT */}
+
+              <div
+                className="prose prose-sm mt-4 max-w-none
+                break-words text-sm leading-7
+                text-muted-foreground
+                prose-p:my-2 prose-p:leading-7
+                prose-img:h-auto prose-img:max-w-full
+                prose-img:rounded-lg
+                prose-a:break-all"
+                dangerouslySetInnerHTML={{
+                  __html: DOMPurify.sanitize(content || ""),
+                }}
+              />
+
+
+              {/* ORIGINAL ADDITIONAL CONTENT */}
+
+             
+
+
+              {/* CONTACT BUTTON */}
+
+              <div className="mt-5 flex justify-center md:justify-start">
+
+                <Link
+                  to="/contact-us"
+                  className="group/btn inline-flex w-fit
+                  items-center justify-center gap-2
+                  rounded-lg bg-[#0F766E] px-5 py-2.5
+                  text-sm font-semibold !text-white
+                  transition-all duration-300
+                  motion-safe:hover:-translate-y-1
+                  hover:bg-[#115E59] hover:shadow-md
+                  focus-visible:ring-2
+                  focus-visible:ring-[#0F766E]
+                  focus-visible:ring-offset-2"
+                >
+
+                  Contact Us
+
+                  <ArrowRight
+                    size={17}
+                    aria-hidden="true"
+                    className="shrink-0 transition-transform
+                    duration-300
+                    motion-safe:group-hover/btn:translate-x-1"
+                  />
+
+                </Link>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+    {/* =====================================
+            MISSION AND VISION
+===================================== */}
+
+<section className="relative w-full bg-white py-8 md:py-12">
+
+  <div className="container mx-auto max-w-6xl px-5 md:px-6">
+
+    <div className="grid items-stretch overflow-hidden
+      rounded-2xl border border-[#D5E5E2]
+      md:grid-cols-2">
+
+      {principles.map(
+        ({ icon: Icon, title, description }, index) => (
+
+          <article
+            key={title}
+            className={`group relative flex min-w-0
+              flex-col overflow-hidden px-6 py-7
+              sm:px-8 md:py-9 lg:px-10
+              transition-colors duration-500
+              ${
+                index === 0
+                  ? "bg-[#10343A] text-white hover:bg-[#15484B]"
+                  : "bg-[#E5F4EF] text-[#10343A] hover:bg-[#D9EEE7]"
+              }`}
+          >
+
+            {/* Decorative Background Circles */}
+
             <div
               aria-hidden="true"
-              className="absolute bottom-0 left-0 -z-10 h-3/4 w-2/3 rounded-bl-[4rem] bg-[#BDEBDD]"
+              className={`pointer-events-none absolute
+                -bottom-28 -right-24 h-72 w-72
+                rounded-full border
+                transition-transform duration-1000
+                motion-safe:group-hover:scale-125
+                ${
+                  index === 0
+                    ? "border-white/10"
+                    : "border-[#0F766E]/10"
+                }`}
             />
-            <img
-              src="/photo-1522202176988-66273c2fd55f.jpg"
-              alt="A team collaborating around a laptop"
-              loading="lazy"
-              className="aspect-[16/10] w-full rounded-xl rounded-bl-[3.5rem] object-cover lg:aspect-[5/4]"
-            />
-          </div>
-          {/* About Content */}
-
-          <div className="min-w-0">
-            <h2 className="mb-5 text-3xl font-bold tracking-tight text-[#0E353B] sm:text-4xl">
-              Who <span className="text-[#087568]">We Are</span>
-            </h2>
-
-            {/* Existing CMS Content */}
 
             <div
-              className="prose max-w-none text-base leading-7 text-gray-600"
-              dangerouslySetInnerHTML={{
-                __html: DOMPurify.sanitize(content || ""),
-              }}
+              aria-hidden="true"
+              className={`pointer-events-none absolute
+                -bottom-20 -right-16 h-56 w-56
+                rounded-full border
+                transition-transform duration-700
+                motion-safe:group-hover:scale-125
+                ${
+                  index === 0
+                    ? "border-white/10"
+                    : "border-[#0F766E]/10"
+                }`}
             />
 
-            {/* Additional Content */}
 
-            <p className="mt-4 text-justify text-base leading-7 text-gray-600">
-              At Cybrix, we support researchers, academicians, and organizations
-              throughout their research journey. From developing research ideas
-              and preparing manuscripts to organizing academic conferences, we
-              help individuals and institutions share their work with a wider
-              audience.
-            </p>
+            {/* TOP LABEL AND ICON */}
 
-            <p className="mt-4 text-justify text-base leading-7 text-gray-600">
-              Our approach combines academic expertise, ethical research
-              practices, and personalized guidance to encourage meaningful
-              collaboration and knowledge exchange across disciplines.
-            </p>
+            <div className="relative flex items-center
+              justify-between gap-4">
 
-            {/* Key Highlights */}
+              <span
+                className={`text-xs font-semibold uppercase
+                  tracking-[0.18em]
+                  ${
+                    index === 0
+                      ? "text-[#86E3CD]"
+                      : "text-[#0F766E]"
+                  }`}
+              >
 
-            {/* <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
+                {index === 0
+                  ? "01 — Our Purpose"
+                  : "02 — Our Direction"}
 
-    {[
-      "Research Guidance",
-      "Publication Support",
-      "Conference Management",
-      "Academic Collaboration",
-    ].map((item) => (
+              </span>
 
-      <div
-        key={item}
-        className="flex items-center gap-2"
-      >
 
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#DDF5EE]">
+              {/* Large Outline Icon */}
 
-          <Check
-            className="h-4 w-4 text-[#087568]"
-            strokeWidth={2.5}
-          />
-
-        </div>
-
-        <span className="text-sm font-medium text-[#0E353B]">
-          {item}
-        </span>
-
-      </div>
-
-    ))}
-
-  </div> */}
-
-            {/* Contact Button */}
-
-            <Link
-              to="/contact-us"
-              className="group mt-7 inline-flex items-center gap-3 rounded-lg bg-[#087568] px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-[#0E353B] hover:shadow-lg"
-            >
-              Contact Us
-              <ArrowRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
+              <Icon
+                aria-hidden="true"
+                strokeWidth={1.3}
+                className={`h-12 w-12 shrink-0
+                  transition-transform duration-500
+                  motion-safe:group-hover:scale-110
+                  md:h-14 md:w-14
+                  ${
+                    index === 0
+                      ? "text-[#86E3CD]"
+                      : "text-[#0F766E]"
+                  }`}
               />
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      {/* Mission and vision */}
-      <section className="relative isolate overflow-hidden bg-[#0E353B] px-5 py-14 sm:px-8 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="absolute -right-40 -top-48 -z-10 h-96 w-96 rounded-full border border-white/10 ring-[48px] ring-white/[0.03]"
-        />
-        <div className="mx-auto grid max-w-6xl gap-9 md:grid-cols-2 md:gap-12">
-          {principles.map(({ icon: Icon, title, description }) => (
-            <article
-              key={title}
-              className="border-white/20 last:border-t last:pt-9 md:last:border-l md:last:border-t-0 md:last:pl-12 md:last:pt-0"
+            </div>
+
+
+            {/* TITLE */}
+
+            <h2
+              className={`relative mt-5 text-2xl
+                font-bold tracking-tight md:text-3xl
+                ${
+                  index === 0
+                    ? "!text-white"
+                    : "text-[#10343A]"
+                }`}
             >
-              <div className="mb-5 flex items-center gap-4">
-                <Icon
-                  className="h-9 w-9 text-[#79E2C5]"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-                <h2 className="text-3xl font-semibold tracking-tight text-white">
-                  {title}
-                </h2>
-              </div>
-              <p className="text-base leading-8 text-[#D7EAE7]">
-                {description}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
 
-      {/* Services */}
-      <section className="bg-[#F5FAF9] px-5 py-14 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold tracking-tight text-[#0E353B] sm:text-4xl">
-            Our <span className="text-[#087568]">Services</span>
-          </h2>
-          <p className="mb-9 mt-3 max-w-2xl leading-7 text-slate-600">
-            We offer a comprehensive range of services to support your research
-            and publication goals.
-          </p>
-          <div className="grid gap-6 md:grid-cols-3">
+              {title}
+
+            </h2>
+
+
+            {/* Animated Divider */}
+
+            <div
+              className={`relative mt-4 h-[3px]
+                w-10 rounded-full
+                transition-all duration-500
+                group-hover:w-20
+                ${
+                  index === 0
+                    ? "bg-[#86E3CD]"
+                    : "bg-[#0F766E]"
+                }`}
+            />
+
+
+            {/* ORIGINAL DESCRIPTION */}
+
+            <p
+              className={`relative mt-5 flex-1
+                text-sm leading-7 md:text-[15px]
+                ${
+                  index === 0
+                    ? "text-white/85"
+                    : "text-[#365B59]"
+                }`}
+            >
+
+              {description}
+
+            </p>
+
+          </article>
+
+        )
+      )}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+      {/* =====================================
+                    OUR SERVICES
+      ===================================== */}
+
+      <section className="relative w-full bg-white
+        py-10 md:py-14">
+
+        <div className="container mx-auto max-w-6xl px-5 md:px-6">
+
+
+          {/* SECTION HEADING */}
+
+          <div className="mx-auto max-w-3xl text-center">
+
+            <div className="flex items-center justify-center gap-3">
+
+              <span className="h-px w-7 bg-[#0F766E]" />
+
+              <span className="text-xs font-semibold uppercase
+                tracking-[0.18em] text-[#0F766E]">
+
+                Academic & Research Support
+
+              </span>
+
+              <span className="h-px w-7 bg-[#0F766E]" />
+
+            </div>
+
+
+            <h2 className="mt-3 text-2xl font-bold
+              tracking-tight text-[#10343A]
+              sm:text-3xl lg:text-4xl">
+
+              Our{" "}
+
+              <span className="text-[#0F766E]">
+
+                Services
+
+              </span>
+
+            </h2>
+
+
+            <p className="mx-auto mt-3 max-w-2xl
+              text-sm leading-7 text-muted-foreground
+              md:text-base">
+
+              We offer a comprehensive range of services
+              to support your research and publication goals.
+
+            </p>
+
+
+            <div className="mx-auto mt-4 h-[3px] w-12
+              rounded-full bg-[#0F766E]"
+            />
+
+          </div>
+
+
+          {/* SERVICE CARDS */}
+
+          <div className="mt-8 grid auto-rows-fr
+            grid-cols-1 gap-5 sm:grid-cols-2
+            lg:grid-cols-3 lg:gap-6">
+
+
             {services.map(
-              ({ icon: Icon, title, description, photo, href, label }) => (
+              ({
+                icon: Icon,
+                title,
+                description,
+                photo,
+                href,
+                label,
+              }) => (
+
                 <Link
                   key={href}
                   to={href}
-                  className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D9E8E4] bg-white transition-shadow hover:shadow-lg focus-visible:outline-offset-4"
+                  className="group relative flex h-full
+                  min-w-0 flex-col overflow-hidden
+                  rounded-xl border border-[#D5E5E2]
+                  bg-white shadow-sm transition-all
+                  duration-500 ease-out
+                  motion-safe:hover:-translate-y-1.5
+                  hover:border-[#0F766E]/40
+                  hover:shadow-lg
+                  focus-visible:outline
+                  focus-visible:outline-2
+                  focus-visible:outline-[#0F766E]
+                  focus-visible:outline-offset-4"
                 >
-                  <div className="aspect-[2/1] overflow-hidden">
+
+
+                  {/* SERVICE IMAGE */}
+
+                  <div className="relative h-[180px] w-full
+                    shrink-0 overflow-hidden lg:h-[190px]">
+
                     <img
                       src={photo}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                      className="h-full w-full object-cover
+                      object-center transition-transform
+                      duration-700 ease-in-out
+                      motion-safe:group-hover:scale-105"
                     />
+
+
+                    {/* Image Overlay */}
+
+                    <div className="pointer-events-none absolute
+                      inset-0 bg-gradient-to-t
+                      from-[#10343A]/25 to-transparent"
+                    />
+
                   </div>
-                  <div className="flex flex-1 flex-col px-6 pb-6">
-                    <span className="relative -mt-6 mb-4 grid h-12 w-12 place-items-center rounded-xl bg-[#D6F5EB] text-[#076456] ring-4 ring-white">
-                      <Icon size={24} aria-hidden="true" />
-                    </span>
-                    <h3 className="text-xl font-bold text-[#0E353B]">
-                      {title}
-                    </h3>
-                    <p className="mb-6 mt-3 leading-7 text-slate-600">
-                      {description}
-                    </p>
-                    <span className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-[#087568]">
-                      {label}
-                      <ArrowRight
+
+
+                  {/* CARD CONTENT */}
+
+                  <div className="relative flex flex-1
+                    flex-col px-5 pb-5">
+
+
+                    {/* OVERLAPPING SERVICE ICON */}
+
+                    <div className="relative -mt-6 mb-4 flex
+                      h-12 w-12 shrink-0 items-center
+                      justify-center rounded-xl
+                      bg-[#D1F2E8] text-[#0F766E]
+                      ring-4 ring-white shadow-sm
+                      transition-all duration-300
+                      group-hover:bg-[#0F766E]
+                      group-hover:text-white">
+
+                      <Icon
+                        size={23}
+                        strokeWidth={1.8}
                         aria-hidden="true"
-                        size={18}
-                        className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
                       />
-                    </span>
+
+                    </div>
+
+
+                    {/* Service Title */}
+
+                    <h3 className="text-base font-bold
+                      leading-6 text-[#10343A]
+                      transition-colors duration-300
+                      group-hover:text-[#0F766E]
+                      md:text-lg">
+
+                      {title}
+
+                    </h3>
+
+
+                    {/* Service Description */}
+
+                    <p className="mb-5 mt-3 flex-1
+                      text-sm leading-6
+                      text-muted-foreground">
+
+                      {description}
+
+                    </p>
+
+
+                    {/* CARD FOOTER */}
+
+                    <div className="mt-auto border-t
+                      border-[#E5EEEC] pt-4">
+
+                      <span className="flex items-center
+                        justify-between gap-2 text-sm
+                        font-semibold text-[#0F766E]">
+
+                        {label}
+
+                        <ArrowRight
+                          size={18}
+                          aria-hidden="true"
+                          className="shrink-0 transition-transform
+                          duration-300
+                          motion-safe:group-hover:translate-x-1"
+                        />
+
+                      </span>
+
+                    </div>
+
                   </div>
+
+
+                  {/* Animated Bottom Border */}
+
+                  <div className="pointer-events-none
+                    absolute bottom-0 left-0 h-[3px]
+                    w-0 bg-[#0F766E] transition-all
+                    duration-500 group-hover:w-full"
+                  />
+
                 </Link>
-              ),
+
+              )
             )}
+
           </div>
+
         </div>
+
       </section>
-    </>
+
+    </div>
+
   );
+
 }

@@ -11,6 +11,7 @@ import {
 
 import ContactForm from "@/components/forms/contact-form";
 import Image from "@/compat/image";
+import hero from "../../public/contact-hero.png";
 
 export const metadata = {
   title: "Contact Us",
@@ -52,7 +53,7 @@ export default function ContactUsPage() {
         {/* Background Image */}
 
         <Image
-          src="/photo-1517048676732-d65bc937f952.jpg"
+          src={hero}
           alt="Professional team collaboration"
           fill
           priority

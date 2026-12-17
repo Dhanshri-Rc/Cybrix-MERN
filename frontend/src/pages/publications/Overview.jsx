@@ -231,7 +231,7 @@ export default function PublicationsOverviewPage() {
         <div className="absolute inset-0 overflow-hidden">
 
           <img
-            src="/photo-1481627834876-b7833e8f5570.jpg"
+            src="/Modern Study Desk with Academic Journals.png"
             alt=""
             fetchPriority="high"
             className="absolute inset-0 h-full w-full
